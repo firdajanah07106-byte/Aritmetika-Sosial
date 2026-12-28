@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Aritmetika Sosial · PBL Kontekstual SMP</title>
+<meta name="description" content="Modul ajar matematika berbasis Problem Based Learning dengan pendekatan kontekstual pada materi aritmetika sosial untuk SMP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='45' font-size='32' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#0f766e;
+    --brand-dark:#115e59;
+    --brand-deep:#0b3b38;
+    --brand-soft:#e8f6f3;
+    --accent:#f59e0b;
+    --accent-soft:#fef3c7;
+    --ink:#0f172a;
+    --muted:#5f6b7a;
+    --line:#e5e9f0;
+    --bg:#f6f8fb;
+    --success:#15803d;
+    --success-soft:#dcfce7;
+    --danger:#dc2626;
+    --danger-soft:#fee2e2;
+    --radius:20px;
+    --shadow:0 10px 30px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 4%, rgba(15,118,110,.07), transparent 38%),
+      radial-gradient(circle at 88% 0%, rgba(245,158,11,.08), transparent 34%);
+    background-attachment:fixed;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#c7f0ea;color:#0b3b38}
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.87);backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,233,240,.9)}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px;background:none;border:0;padding:0;cursor:pointer;text-align:left;margin-right:auto}
+  .brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0f766e,#0e7490);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:0 6px 14px rgba(15,118,110,.22);flex:none}
+  .brand-name{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
+  .brand-sub{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+  .nav{display:flex;gap:3px;background:#eef1f6;padding:4px;border-radius:12px}
+  .nav button{border:0;background:transparent;padding:8px 12px;border-radius:9px;font-size:12.5px;font-weight:700;color:#4b5565;cursor:pointer;transition:.18s;white-space:nowrap}
+  .nav button:hover{color:var(--brand-dark)}
+  .nav button.active{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(16,24,40,.08)}
+  .progress-pill{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;color:#475467;white-space:nowrap}
+  .ring{width:35px;height:35px;border-radius:50%;background:conic-gradient(var(--brand) calc(var(--p,0)*1%),#e4e9f0 0);display:grid;place-items:center;position:relative;flex:none}
+  .ring::before{content:"";position:absolute;inset:4px;background:#fff;border-radius:50%}
+  .ring span{position:relative;font-size:8.5px;font-weight:800;color:var(--brand-dark)}
+  .view{display:none}
+  .view.active{display:block;animation:viewInNext .4s cubic-bezier(.22,.61,.36,1)}
+  main{overflow-x:clip}
+  main[data-dir="prev"] .view.active{animation-name:viewInPrev}
+  @keyframes viewInNext{from{opacity:0;transform:translateX(54px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes viewInPrev{from{opacity:0;transform:translateX(-54px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .hero{max-width:1180px;margin:0 auto;padding:54px 22px 26px;display:grid;grid-template-columns:1.06fr .94fr;gap:42px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:7px 12px;border-radius:999px;border:1px solid #cfeee8}
+  .eyebrow.small{font-size:9.5px;padding:6px 10px}
+  .hero h1{font-size:clamp(2.05rem,4.3vw,3.35rem);line-height:1.07;letter-spacing:-.04em;margin:18px 0 16px;font-weight:800}
+  .hl{color:var(--brand);background:linear-gradient(transparent 70%,rgba(245,158,11,.35) 0);padding:0 2px;border-radius:3px}
+  .hero-lead{font-size:1rem;line-height:1.7;color:#475467;max-width:56ch;margin:0}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:12px 18px;font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .16s,box-shadow .16s,background .16s;text-decoration:none;line-height:1.2}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:none}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px rgba(15,118,110,.22)}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-accent{background:var(--accent);color:#3d2a02;box-shadow:0 8px 18px rgba(245,158,11,.25)}
+  .btn-accent:hover{background:#eab308}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:#c9d3e0;background:#fbfcfe}
+  .btn-soft{background:var(--brand-soft);color:var(--brand-dark)}
+  .btn-sm{padding:9px 13px;font-size:12px;border-radius:9px}
+  .hero-stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px}
+  .stat strong{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .stat span{font-size:11px;color:var(--muted);font-weight:600}
+  .hero-visual{position:relative;padding:8px 12px}
+  .hero-visual::before{content:"Rp";position:absolute;top:-34px;left:-8px;font-size:86px;font-weight:800;color:rgba(15,118,110,.07);transform:rotate(-10deg);line-height:1}
+  .hero-visual::after{content:"%";position:absolute;bottom:-30px;right:4px;font-size:92px;font-weight:800;color:rgba(245,158,11,.12);line-height:1}
+  .mock-card{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(16,24,40,.11);transform:rotate(-1.4deg)}
+  .mock-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mock-tag{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b45309;background:var(--accent-soft);padding:5px 8px;border-radius:6px}
+  .mock-dots{display:flex;gap:4px}
+  .mock-dots i{width:6px;height:6px;border-radius:50%;background:#e2e8f0;display:block}
+  .mock-title{font-size:1.02rem;font-weight:800;margin:14px 0 2px}
+  .mock-sub{font-size:11px;color:var(--muted);margin:0 0 8px}
+  .mock-line{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:9px 0;border-bottom:1px dashed #e8ecf2;color:#475467}
+  .mock-line b{color:var(--ink);font-weight:700}
+  .mock-result{margin-top:13px;background:var(--brand-deep);color:#fff;border-radius:12px;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .mock-result span{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:#a7d8d2;font-weight:800}
+  .mock-result strong{display:block;font-size:1.25rem;line-height:1.2}
+  .mock-result em{font-style:normal;font-size:10px;color:#c7ece8;text-align:right;line-height:1.4}
+  .float-chip{position:absolute;z-index:2;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;box-shadow:0 12px 30px rgba(16,24,40,.12);font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .chip-1{top:-16px;right:-6px;transform:rotate(2.5deg);color:var(--brand-dark)}
+  .chip-2{bottom:-18px;left:-14px;transform:rotate(-2deg);color:#92400e}
+  .section{max-width:1180px;margin:0 auto;padding:38px 22px}
+  .section.tight{padding-top:8px}
+  .section-head{max-width:690px;margin-bottom:22px}
+  .section-head h2{font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.2;letter-spacing:-.03em;margin:9px 0 9px;font-weight:800}
+  .section-head p{color:#5b6676;font-size:.92rem;line-height:1.7;margin:0}
+  .meta-strip{max-width:1180px;margin:6px auto 0;padding:0 22px}
+  .meta-inner{background:#fff;border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:repeat(6,1fr);overflow:hidden;box-shadow:var(--shadow)}
+  .meta-item{padding:15px 16px;border-right:1px solid #eef1f5}
+  .meta-item:last-child{border-right:0}
+  .meta-item span{display:block;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#667085;margin-bottom:3px}
+  .meta-item strong{font-size:11.5px;font-weight:700;color:#1d2939;line-height:1.35;display:block}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:0 2px 8px rgba(16,24,40,.03)}
+  .card h3{font-size:.98rem;letter-spacing:-.01em;margin:0 0 8px;font-weight:800}
+  .card p{font-size:.86rem;line-height:1.65;color:#5b6676;margin:0}
+  .check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .check-list li{display:flex;gap:10px;font-size:.86rem;line-height:1.55;color:#344054;align-items:flex-start}
+  .tick{width:21px;height:21px;border-radius:7px;background:var(--success-soft);color:var(--success);display:grid;place-items:center;flex:none;margin-top:1px;font-size:11px;font-weight:800}
+  .why-card{background:linear-gradient(150deg,#0b3b38,#115e59);color:#fff;border:0;position:relative;overflow:hidden}
+  .why-card::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05);right:-50px;top:-60px}
+  .why-card h3{color:#fff;font-size:1.05rem}
+  .why-card p{color:#c7ece8}
+  .why-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px;position:relative;z-index:1}
+  .why-list li{font-size:.82rem;color:#e6f6f3;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+  .why-list b{color:#fde68a;font-weight:800}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;transition:.18s}
+  .step:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfe9e4}
+  .step-num{width:29px;height:29px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+  .step h3{font-size:.8rem;margin:0 0 5px;line-height:1.35;font-weight:800}
+  .step p{font-size:.74rem;line-height:1.55;color:#667085;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11px;font-weight:700;color:#475467}
+  .cta-banner{margin-top:8px;background:linear-gradient(120deg,#0b3b38 0%,#0f766e 62%,#0e7490 100%);border-radius:22px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(11,59,56,.2)}
+  .cta-banner::after{content:"+ × ÷ =";position:absolute;right:20px;bottom:-18px;font-size:64px;font-weight:800;color:rgba(255,255,255,.07);letter-spacing:8px}
+  .cta-banner h3{font-size:1.28rem;margin:0 0 6px;letter-spacing:-.02em}
+  .cta-banner p{margin:0;font-size:.85rem;color:#c7ece8;max-width:58ch;line-height:1.6}
+  .cta-actions{display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1;flex:none}
+  .problem{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .problem-head{padding:18px 20px;background:linear-gradient(135deg,#0b3b38,#0f766e);color:#fff;display:flex;gap:13px;align-items:flex-start}
+  .problem-num{font-size:26px;font-weight:800;opacity:.3;line-height:1;letter-spacing:-.04em}
+  .problem-head h3{color:#fff;margin:0 0 3px;font-size:.95rem}
+  .problem-head p{color:#b9e3de;font-size:.74rem;margin:0;line-height:1.4}
+  .problem-body{padding:18px 20px;flex:1;display:flex;flex-direction:column}
+  .problem-body>p{font-size:.84rem;line-height:1.7;color:#475467;margin:0}
+  .problem-data{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0}
+  .data-item{background:#f8fafc;border:1px solid #edf0f5;border-radius:9px;padding:9px 10px}
+  .data-item span{display:block;font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#667085;margin-bottom:2px}
+  .data-item strong{font-size:.8rem;font-weight:700;color:#1d2939;line-height:1.3;display:block}
+  .q-list{margin:5px 0 0;padding-left:17px;font-size:.81rem;line-height:1.65;color:#344054;display:grid;gap:3px}
+  details.acc{border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:8px;overflow:hidden}
+  details.acc summary{cursor:pointer;padding:10px 12px;font-size:.78rem;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center;color:#344054}
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc summary::after{content:"+";font-size:15px;color:#98a2b3;line-height:1}
+  details.acc[open] summary::after{content:"−"}
+  .acc-body{padding:0 12px 12px;font-size:.79rem;line-height:1.65;color:#475467;border-top:1px solid #f2f4f7;padding-top:10px}
+  .acc-body p{margin:0 0 7px}
+  .acc-body p:last-child{margin-bottom:0}
+  .steps-list{margin:6px 0 0;padding-left:18px;display:grid;gap:5px;font-size:.82rem;line-height:1.6}
+  .problem-link{margin-top:auto;padding-top:12px}
+  #view-materi .section{max-width:1300px;padding:24px 20px 36px}
+  #view-materi .section-head{max-width:880px;margin-bottom:14px}
+  #view-materi .section-head h2{font-size:clamp(1.3rem,2.2vw,1.7rem);margin:7px 0 7px}
+  #view-materi .section-head p{font-size:.85rem;line-height:1.6}
+  .materi-layout{display:grid;grid-template-columns:172px minmax(0,1fr);gap:14px;align-items:start}
+  .topic-nav{position:sticky;top:calc(var(--topbar-h,64px) + 12px);background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 2px 8px rgba(16,24,40,.03)}
+  .topic-btn{display:flex;gap:7px;align-items:center;text-align:left;border:0;background:transparent;padding:7px 7px;border-radius:8px;font-size:.7rem;font-weight:700;color:#4b5565;cursor:pointer;line-height:1.28;transition:.15s;width:100%;min-width:0}
+  .topic-btn:hover{background:#f7f9fc}
+  .topic-btn .n{width:19px;height:19px;border-radius:6px;background:#f1f5f9;display:grid;place-items:center;font-size:9px;font-weight:800;flex:none;color:#667085}
+  .topic-btn.active{background:var(--brand-soft);color:var(--brand-dark)}
+  .topic-btn.active .n{background:var(--brand);color:#fff}
+  .topic-btn.visited .n{background:#d1fae5;color:#047857}
+  .topic-btn.active.visited .n{background:var(--brand);color:#fff}
+  .topic-content{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 34px rgba(16,24,40,.045);min-height:480px;position:relative}
+  .deck-bar{position:sticky;top:var(--topbar-h,64px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);border-radius:20px 20px 0 0}
+  .deck-progress{position:absolute;left:0;bottom:-1px;height:2px;width:16.666%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:0 999px 999px 0;transition:width .35s cubic-bezier(.22,.61,.36,1)}
+  .deck-arrow{display:inline-flex;align-items:center;gap:6px;border:1px solid #dbe3ec;background:#fff;color:#344054;border-radius:999px;padding:8px 12px 8px 10px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;transition:.18s;flex:none;line-height:1}
+  .deck-arrow:hover:not(:disabled){border-color:var(--brand);color:var(--brand);background:#f7fdfc;transform:translateX(-1px)}
+  .deck-arrow.next{background:var(--brand);border-color:var(--brand);color:#fff;padding:8px 10px 8px 14px;box-shadow:0 6px 14px rgba(15,118,110,.2)}
+  .deck-arrow.next:hover:not(:disabled){background:var(--brand-dark);color:#fff;transform:translateX(1px)}
+  .deck-arrow:disabled{opacity:.4;cursor:not-allowed}
+  .deck-status{display:flex;align-items:center;gap:10px;margin:0 auto;min-width:0}
+  .deck-dots{display:flex;align-items:center;gap:5px}
+  .deck-dot{width:7px;height:7px;border-radius:999px;border:0;padding:0;background:#d5dde7;cursor:pointer;transition:width .22s,background .22s}
+  .deck-dot:hover{background:#94a3b8}
+  .deck-dot.done{background:#99e5dc}
+  .deck-dot.on{width:22px;background:var(--brand)}
+  .deck-viewport{overflow-x:clip;padding:26px 30px}
+#topic-content .topic-pane h2{font-size:1.65rem}
+#topic-content .topic-pane .lead{font-size:.98rem;line-height:1.72}
+#topic-content .topic-pane .formula{padding:14px 16px}
+#topic-content .topic-pane .formula span{font-size:9.5px}
+#topic-content .topic-pane .formula strong{font-size:.95rem}
+#topic-content .topic-pane .example{font-size:.92rem;padding:14px 16px}
+#topic-content .topic-pane .sim-head h3{font-size:.95rem}
+#topic-content .topic-pane .field label{font-size:11.5px}
+#topic-content .topic-pane .sim-result .value{font-size:1.28rem}
+#topic-content .topic-pane .bar-row{font-size:11px;grid-template-columns:72px 1fr 96px}
+#topic-content .topic-pane .bar-row b{font-size:11.5px}
+#topic-content .topic-pane .mini-check>p{font-size:.92rem}
+#topic-content .topic-pane .mini-opt{font-size:12px;padding:8px 13px}
+#topic-content .topic-pane .callout{font-size:.9rem}
+#topic-content .topic-pane table{font-size:.88rem}
+#topic-content .topic-pane th{font-size:9.5px}
+  .topic-pane{display:none}
+  .topic-pane.active{display:block;animation:deckInNext .36s cubic-bezier(.22,.61,.36,1)}
+  .deck-viewport[data-dir="prev"] .topic-pane.active{animation-name:deckInPrev}
+  @keyframes deckInNext{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes deckInPrev{from{opacity:0;transform:translateX(-44px)}to{opacity:1;transform:translateX(0)}}
+  .topic-kicker{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+  .topic-pane h2{font-size:1.45rem;letter-spacing:-.03em;margin:6px 0 8px;line-height:1.22}
+  .lead{font-size:.88rem;line-height:1.7;color:#5b6676;margin:0}
+  .formula-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin:16px 0}
+  .formula{background:linear-gradient(135deg,#f0fdfa,#ecfeff);border:1px dashed #99e5dc;border-radius:12px;padding:12px 13px}
+  .formula span{display:block;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e;margin-bottom:5px}
+  .formula strong{font-size:.83rem;font-weight:700;color:#134e4a;line-height:1.45;display:block}
+  .example{border-left:3px solid var(--accent);background:#fffbeb;border-radius:0 10px 10px 0;padding:12px 14px;margin:14px 0;font-size:.82rem;line-height:1.65;color:#4b3a13}
+  .example strong{color:#92400e}
+  .example p{margin:3px 0 0}
+  .sim{background:#f8fafc;border:1px solid #e9edf3;border-radius:14px;padding:16px;margin:16px 0}
+  .sim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .sim-head h3{margin:0;font-size:.83rem;font-weight:800;display:flex;align-items:center;gap:6px}
+  .sim-badge{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:4px 8px;border-radius:5px}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .field label{display:block;font-size:10px;font-weight:800;color:#475467;margin-bottom:5px;letter-spacing:.02em}
+  .input-wrap{position:relative}
+  .input-wrap .prefix{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:11px;color:#667085;font-weight:700;pointer-events:none}
+  .input-wrap.has-prefix input{padding-left:32px}
+  input[type=number],input[type=text],select{width:100%;border:1px solid #d8dee9;background:#fff;border-radius:8px;padding:10px 11px;font:inherit;font-size:12.5px;color:var(--ink);outline:none;transition:.15s;font-weight:600}
+  input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,118,110,.11)}
+  input[type=number]:disabled{background:#f1f5f9;color:#667085}
+  input[type=range]{width:100%;accent-color:var(--brand);cursor:pointer;height:22px}
+  .range-row{display:flex;align-items:center;gap:10px}
+  .range-row input{flex:1}
+  .range-row output{font-weight:800;font-size:12px;min-width:43px;text-align:right;color:var(--brand)}
+  .sim-result{margin-top:12px;background:var(--brand-deep);color:#fff;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;transition:background .2s}
+  .sim-result .label{font-size:8.5px;color:#a7d8d2;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+  .sim-result .value{font-size:1.08rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .sim-result .note{font-size:9.5px;color:#c7ece8;text-align:right;line-height:1.4;max-width:180px}
+  .sim-result.good{background:#065f46}
+  .sim-result.bad{background:#991b1b}
+  .bars{margin-top:11px;display:grid;gap:7px}
+  .bar-row{display:grid;grid-template-columns:62px 1fr 86px;gap:9px;align-items:center;font-size:9.5px;color:#667085;font-weight:600}
+  .bar-row b{color:#344054;text-align:right;font-size:10px}
+  .bar-track{height:8px;background:#e8edf3;border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;background:#94a3b8;transition:width .3s ease}
+  .bar-fill.sell{background:linear-gradient(90deg,#0f766e,#14b8a6)}
+  .bar-fill.loss{background:linear-gradient(90deg,#ef4444,#f87171)}
+  .mini-check{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+  .mini-check .qtag{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#b45309}
+  .mini-check>p{font-size:.82rem;margin:5px 0 9px;color:#344054;line-height:1.6}
+  .mini-options{display:flex;gap:7px;flex-wrap:wrap}
+  .mini-opt{border:1px solid #d8dee9;background:#fff;border-radius:8px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer;color:#344054;transition:.15s}
+  .mini-opt:hover{border-color:var(--brand);background:#f8fdfc}
+  .mini-opt.correct{background:var(--success-soft);border-color:#86efac;color:#166534}
+  .mini-opt.wrong{background:var(--danger-soft);border-color:#fca5a5;color:#991b1b}
+  .mini-feedback{font-size:10.5px!important;font-weight:700;margin:8px 0 0!important;line-height:1.5}
+  .mini-feedback.ok{color:var(--success)}
+  .mini-feedback.no{color:var(--danger)}
+  .topic-pos{font-size:9.5px;font-weight:800;color:#667085;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  .callout{background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px;padding:12px 14px;font-size:.8rem;line-height:1.65;color:#1e40af;margin:14px 0}
+  .callout strong{color:#1e3a8a}
+  .table-wrap{overflow-x:auto;margin-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:.8rem}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #eef1f5}
+  th{font-size:8.5px;text-transform:uppercase;letter-spacing:.07em;color:#667085;background:#f8fafc}
+  td strong{color:#134e4a}
+  .practice-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .practice-top .lbl{font-size:11px;font-weight:800;color:#344054}
+  .practice-top .sub{font-size:9.5px;color:#667085;font-weight:600}
+  .practice-progress{width:min(360px,46vw)}
+  .progress-track{height:8px;background:#e8edf3;border-radius:999px;overflow:hidden;margin-top:7px}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#0f766e,#22c55e);border-radius:999px;transition:width .4s ease;width:0}
+  .latihan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+  .soal-num{position:relative;aspect-ratio:1;border:1.5px solid #e1e6ee;background:#f8fafc;border-radius:10px;font:inherit;font-size:14px;font-weight:800;color:#344054;cursor:pointer;display:grid;place-items:center;transition:.16s;padding:0}
+  .soal-num:hover{border-color:#9ed8d0;color:var(--brand);background:#f0fdfa}
+  .soal-num.solved{border-color:#86efac;background:#ecfdf5;color:#047857}
+  .soal-num.solved::after{content:"✓";position:absolute;top:3px;right:5px;font-size:8px;line-height:1}
+  .soal-num.on{border-color:var(--brand);background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.22)}
+  .soal-num.on::after{color:#fff}
+  .latihan-detail{position:fixed;inset:0;z-index:120;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding-bottom:40px;animation:overlayIn .22s ease}
+  @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+  .latihan-detail[hidden]{display:none}
+  body.soal-open{overflow:hidden}
+  .qr-overlay{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 40%,#115e59,#062521 78%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 20px 24px;color:#fff;overflow:auto}
+  .qr-overlay[hidden]{display:none}
+  .qr-overlay-bar{width:100%;max-width:960px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .qr-overlay-bar h3{margin:0;font-size:clamp(1rem,2.4vw,1.45rem);font-weight:800;letter-spacing:-.01em}
+  .qr-overlay-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .qr-overlay-actions .btn{padding:9px 15px;font-size:12.5px}
+  .qr-overlay-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .qr-overlay-ghost:hover{background:rgba(255,255,255,.2)}
+  .qr-overlay-stage{display:flex;flex-direction:column;align-items:center;gap:14px;margin:auto 0;padding:14px 0;width:100%}
+  .qr-overlay-box{background:#fff;padding:clamp(16px,3.5vmin,36px);border-radius:24px;box-shadow:0 28px 70px rgba(0,0,0,.38);line-height:0}
+  .qr-overlay-box svg{display:block;width:min(66vmin,520px);height:min(66vmin,520px);shape-rendering:crispEdges}
+  .qr-overlay-link{display:inline-block;max-width:92vw;word-break:break-all;text-align:center;font-size:clamp(.95rem,2.4vw,1.3rem);font-weight:800;color:#99f6e4;text-decoration:underline;text-underline-offset:4px;padding:6px 12px}
+  .qr-overlay-link:hover{color:#fff}
+  .qr-overlay-hint{margin:0;font-size:12.5px;color:rgba(255,255,255,.8);text-align:center;line-height:1.6}
+  .detail-bar{position:sticky;top:0;z-index:3;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+  .detail-bar-inner{max-width:820px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;flex-wrap:wrap}
+  .detail-label{font-size:10.5px;font-weight:800;color:#344054;letter-spacing:.01em}
+  .detail-label span{color:#667085;font-weight:700}
+  .detail-nav{display:flex;gap:4px;flex-wrap:wrap}
+  .detail-nav button{border:0;background:#f1f5f9;color:#475467;border-radius:7px;padding:6px 9px;font:inherit;font-size:9.5px;font-weight:800;cursor:pointer;transition:.16s}
+  .detail-nav button:hover:not(:disabled){background:var(--brand-soft);color:var(--brand)}
+  .detail-nav button:disabled{opacity:.35;cursor:not-allowed}
+  .detail-nav button#detail-close{background:var(--brand);color:#fff}
+  .detail-nav button#detail-close:hover{background:#0b5c56}
+  .detail-body{max-width:820px;margin:0 auto;padding:16px}
+  .latihan-detail .q-card{display:none;box-shadow:0 14px 36px rgba(16,24,40,.07)}
+  .latihan-detail .q-card.open{display:block;animation:soalIn .28s cubic-bezier(.22,.61,.36,1)}
+  @keyframes soalIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:.2s}
+  .q-card.solved{border-color:#86efac;background:linear-gradient(180deg,#f0fdf4,#fff)}
+  .q-head{display:flex;gap:11px;align-items:flex-start}
+  .q-num{width:29px;height:29px;border-radius:8px;background:#eef2f7;color:#475467;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+  .q-card.solved .q-num{background:var(--success);color:#fff}
+  .q-context{font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);margin-bottom:2px}
+  .q-text{font-size:.85rem;line-height:1.65;color:#1d2939}
+  .answer-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:11px}
+  .answer-row input{max-width:210px}
+  .unit-tag{font-size:10px;font-weight:800;color:#667085;background:#f1f5f9;padding:8px 10px;border-radius:7px;white-space:nowrap}
+  .feedback{margin-top:9px;font-size:.78rem;font-weight:700;display:none;line-height:1.55}
+  .feedback.show{display:block}
+  .feedback.ok{color:var(--success)}
+  .feedback.no{color:var(--danger)}
+  .q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .link-btn{border:0;background:transparent;color:var(--brand);font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;padding:8px 5px}
+  .link-btn:hover{text-decoration:underline}
+  .link-btn.danger{color:#b42318}
+  .solution{display:none;margin-top:8px;background:#f8fafc;border:1px solid #edf0f5;border-radius:9px;padding:10px 12px;font-size:.78rem;line-height:1.65;color:#475467}
+  .solution.show{display:block}
+  .solution ol{margin:4px 0 0;padding-left:16px;display:grid;gap:3px}
+  .quiz-shell{max-width:760px;margin:0 auto}
+  .quiz-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 50px rgba(16,24,40,.07)}
+  .quiz-panel h2{font-size:1.55rem;letter-spacing:-.03em;margin:10px 0 8px}
+  .quiz-rules{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:8px}
+  .quiz-rules li{display:flex;gap:9px;font-size:.83rem;color:#475467;line-height:1.55}
+  .quiz-rules .tick{width:20px;height:20px;font-size:10px}
+  .quiz-best{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;color:#92400e;background:var(--accent-soft);border:1px solid #fde68a;border-radius:999px;padding:6px 11px;margin-bottom:14px}
+  .quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800;color:#667085;margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em}
+  .quiz-q{font-size:1rem;line-height:1.6;font-weight:800;margin:14px 0 16px;letter-spacing:-.01em}
+  .options{display:grid;gap:8px}
+  .option{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid #e1e6ee;background:#fff;border-radius:10px;padding:11px 12px;font:inherit;font-size:.86rem;color:#344054;cursor:pointer;transition:.15s;line-height:1.45}
+  .option:hover{border-color:#9ed8d0;background:#f8fdfc}
+  .option .letter{width:25px;height:25px;border-radius:7px;background:#f1f5f9;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:#475467;flex:none}
+  .option.selected{border-color:var(--brand);background:var(--brand-soft)}
+  .option.selected .letter{background:var(--brand);color:#fff}
+  .quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .quiz-dots{display:flex;gap:4px;flex-wrap:wrap}
+  .dot{width:17px;height:5px;border-radius:99px;background:#e4e9f0;display:block;transition:.2s}
+  .dot.done{background:#94a3b8}
+  .dot.on{background:var(--brand);width:24px}
+  .score-ring{width:146px;height:146px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--score,0)*1%),#e9edf3 0);position:relative;margin:0 auto}
+  .score-ring::before{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+  .score-inner{position:relative;text-align:center}
+  .score-inner strong{font-size:2rem;display:block;line-height:1;letter-spacing:-.04em}
+  .score-inner span{font-size:8.5px;text-transform:uppercase;letter-spacing:.09em;color:#667085;font-weight:800}
+  .result-title{text-align:center;font-size:1.35rem;margin:16px 0 5px;letter-spacing:-.02em}
+  .result-sub{text-align:center;color:#5b6676;font-size:.83rem;margin:0 0 14px;line-height:1.6}
+  .review{display:grid;gap:7px;margin-top:16px}
+  .review-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.79rem;background:#fff}
+  .review-item summary{cursor:pointer;font-weight:800;display:flex;gap:8px;align-items:center;list-style:none;font-size:.8rem}
+  .review-item summary::-webkit-details-marker{display:none}
+  .review-item summary::after{content:"▾";margin-left:auto;color:#98a2b3;font-size:11px}
+  .review-item[open] summary::after{content:"▴"}
+  .rv-badge{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex:none;font-weight:800}
+  .rv-ok{background:var(--success-soft);color:var(--success)}
+  .rv-no{background:var(--danger-soft);color:var(--danger)}
+  .review-body{padding-top:8px;color:#475467;line-height:1.65;font-size:.78rem}
+  .review-body p{margin:0 0 5px}
+  .review-body p:last-child{margin-bottom:0}
+  .review-body b{color:var(--ink)}
+  .confetti{position:fixed;top:-12px;width:8px;height:13px;z-index:9999;pointer-events:none;animation:fall linear forwards;border-radius:2px}
+  @keyframes fall{to{transform:translateY(106vh) rotate(720deg);opacity:.85}}
+  .site-footer{margin-top:36px;background:#0b1f2a;color:#cbd5e1;padding:34px 22px 22px}
+  .footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .footer-brand{max-width:420px}
+  .footer-brand .brand-name{color:#fff;font-size:14px}
+  .footer-brand p{font-size:11.5px;line-height:1.7;color:#94a3b8;margin:9px 0 0}
+  .footer-links{display:flex;gap:26px;flex-wrap:wrap}
+  .footer-col h3{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;margin:0 0 7px}
+  .footer-col button{display:block;border:0;background:none;color:#cbd5e1;font:inherit;font-size:12px;padding:5px 0;cursor:pointer;text-align:left}
+  .footer-col button:hover{color:#5eead4}
+  .footer-bottom{max-width:1180px;margin:22px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);font-size:10px;color:#94a3b8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0b3b38;color:#fff;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:9999;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .game-wrap{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+  .lkpd-wrap{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+  .game-qr-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;box-shadow:0 14px 36px rgba(16,24,40,.06);display:flex;flex-direction:column;align-items:center}
+  .game-qr-card .qr-frame{background:#fff;border:1px solid #e6ecea;border-radius:14px;padding:12px;display:inline-block;margin:10px 0 12px}
+  .game-qr-card .qr-frame[data-qr-zoom]{cursor:zoom-in;font:inherit;color:inherit;transition:border-color .18s,box-shadow .18s}
+  .game-qr-card .qr-frame[data-qr-zoom]:hover,.game-qr-card .qr-frame[data-qr-zoom]:focus-visible{border-color:var(--brand);box-shadow:0 6px 18px rgba(15,118,110,.14);outline:none}
+  .qr-zoom-open{width:100%;max-width:290px;margin-top:10px;padding:10px 14px;font-size:12px}
+  .game-qr-card .qr-frame svg{display:block;width:180px;height:180px}
+  .game-qr-card .qr-file{display:block;width:100%;max-width:290px;font-size:10.5px;font-weight:800;color:#475467;background:#f6f8fb;border:1px solid #edf0f5;border-radius:7px;padding:8px 10px;word-break:break-all;line-height:1.5;text-decoration:none;transition:.18s}
+  .game-qr-card .qr-file:hover{color:var(--brand);border-color:#bfe6df;background:var(--brand-soft)}
+  .game-qr-card .qr-note{font-size:10px;color:#667085;line-height:1.6;margin:auto 0 0;padding-top:10px}
+  .game-info{display:grid;gap:14px}
+  .game-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+  .game-card h3{margin:0 0 8px;font-size:1rem;letter-spacing:-.01em}
+  .game-card p,.game-card li{font-size:.83rem;color:#475467;line-height:1.75}
+  .game-card p{margin:0}
+  .game-steps{margin:10px 0 0;padding-left:18px;display:grid;gap:7px}
+  .game-levels{display:grid;gap:8px;margin-top:10px}
+  .game-level{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:#475467;line-height:1.6}
+  .game-level .gl-badge{min-width:28px;height:28px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:10px;font-weight:800;flex:none}
+  .game-level b{color:#1d2939}
+  .game-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .btn-soft{background:var(--brand-soft);color:var(--brand);border:1px solid #bfe6df}
+  .btn-soft:hover{background:#d8efea}
+  .fs-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d7e5e2;background:#f2f8f7;color:var(--brand);border-radius:10px;padding:7px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.18s;flex:none}
+  .fs-toggle:hover{background:var(--brand-soft);border-color:#bfe6df}
+  .fs-toggle.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .fs-icon{font-size:14px;line-height:1}  .page-nav{display:flex;align-items:center;gap:1px;background:#eef1f6;padding:3px;border-radius:10px;flex:none}
+  .page-nav-btn{width:27px;height:27px;display:grid;place-items:center;border:0;background:transparent;color:#4b5565;border-radius:7px;font:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;transition:.18s;padding:0}
+  .page-nav-btn:hover:not(:disabled){background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(16,24,40,.08)}
+  .page-nav-btn.next{color:var(--brand)}
+  .page-nav-btn:disabled{opacity:.3;cursor:not-allowed}
+  .page-nav-count{min-width:31px;text-align:center;font-size:10px;font-weight:800;color:#475467;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  @media (max-width:1280px){
+    .fs-toggle .fs-label{display:none}
+    .fs-toggle{padding:6px 9px}
+  }  @media (max-width:1180px){
+    .brand-sub{display:none}
+    .progress-pill .lbl{display:none}
+    .topbar-inner{gap:10px}
+    .nav{max-width:100%;overflow-x:auto;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav button{flex:none;padding:8px 9px;font-size:12px}
+  }  @media (max-width:980px){
+    .brand-sub{display:none}
+    .progress-pill .lbl{display:none}
+    .topbar-inner{gap:10px}
+    .hero{grid-template-columns:1fr;gap:26px;padding-top:38px}
+    .hero-visual{max-width:470px;width:100%}
+    #view-materi .section{padding:22px 16px 32px}
+    .materi-layout{grid-template-columns:150px minmax(0,1fr);gap:12px}
+    .topic-btn{font-size:.68rem;padding:7px 6px;gap:6px}
+    .grid-3{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .meta-inner{grid-template-columns:repeat(3,1fr)}
+    .meta-item:nth-child(3n){border-right:0}
+    .cta-banner{flex-direction:column;align-items:flex-start}
+    .game-wrap,.lkpd-wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .topbar-inner{flex-wrap:wrap;padding:10px 16px;gap:10px}
+    .nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
+    .nav button{flex:none;padding:7px 11px;font-size:12.5px}
+  }
+  @media (max-width:760px){
+    .materi-layout{grid-template-columns:1fr}
+    .topic-nav{position:static;flex-direction:row;overflow-x:auto;padding:5px;gap:4px}
+    .topic-btn{white-space:nowrap;width:auto;font-size:.7rem;padding:6px 9px}
+    .topic-btn .n{display:none}
+    #topic-content .deck-viewport{padding:17px}
+    #topic-content .topic-pane h2{font-size:1.28rem}
+  }
+  @media (max-width:720px){
+    .topbar-inner{flex-wrap:wrap;padding:10px 14px;gap:10px}
+    .brand-sub{display:none}
+    .nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
+    .nav button{flex:none;padding:7px 11px}
+    .progress-pill .lbl{display:none}
+    .hero{padding:30px 18px 20px}
+    .hero h1{font-size:clamp(1.8rem,8vw,2.5rem)}
+    .hero-visual{padding:6px}
+    .chip-1{right:-6px}
+    .chip-2{left:-4px}
+    .section{padding:28px 18px}
+    .meta-strip{padding:0 18px}
+    .meta-inner{grid-template-columns:1fr 1fr}
+    .meta-item{border-right:0;border-bottom:1px solid #eef1f5}
+    .meta-item:nth-child(odd){border-right:1px solid #eef1f5}
+    .meta-item:nth-last-child(-n+2){border-bottom:0}
+    .grid-2,.grid-3{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .problem-data{grid-template-columns:1fr 1fr}
+    .field-grid{grid-template-columns:1fr}
+    .deck-viewport{padding:17px}
+    .deck-bar{padding:8px;gap:6px}
+    .deck-arrow{padding:8px 10px}
+    .deck-arrow.next{padding:8px 10px 8px 11px}
+    .deck-arrow-label{display:none}
+    .deck-status{gap:7px}
+    .deck-dots{gap:4px}
+    .deck-dot{width:6px;height:6px}
+    .deck-dot.on{width:16px}
+    .topic-pos{font-size:8.5px;letter-spacing:.05em}
+    .topic-pane h2{font-size:1.22rem}
+    .quiz-panel{padding:17px}
+    .practice-progress{width:100%}
+    .answer-row input{max-width:none;flex:1;min-width:150px}
+    .cta-banner{padding:22px}
+    .footer-inner{flex-direction:column;gap:20px}
+    .sim-result .note{text-align:left;max-width:none}
+    .bar-row{grid-template-columns:55px 1fr 75px}
+    .page-nav{padding:2px}
+    .page-nav-btn{width:24px;height:24px;font-size:12px}
+    .page-nav-count{min-width:28px;font-size:9px}
+  }
+  @media (max-width:380px){
+    .brand-name{display:none}
+  }
+  @media print{
+    .page-nav,.toast,.qr-overlay,.fs-toggle{display:none!important}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" data-view="beranda">
+      <span class="brand-mark">Rp</span>
+      <span>
+        <span class="brand-name">Aritmetika Sosial</span><br>
+        <span class="brand-sub">Modul Ajar PBL · Kontekstual · SMP</span>
+      </span>
+    </button>
+    <nav class="nav" aria-label="Navigasi utama">
+      <button data-view="beranda" class="active" aria-current="page">Beranda</button>
+      <button data-view="masalah">Masalah</button>
+      <button data-view="materi">Materi</button>
+      <button data-view="permainan">Permainan</button>
+      <button data-view="lkpd">LKPD</button>
+      <button data-view="latihan">Latihan</button>
+      <button data-view="kuis">Kuis</button>
+    </nav>
+    <nav class="page-nav" id="page-nav" aria-label="Navigasi halaman">
+      <button class="page-nav-btn" type="button" id="page-prev" aria-label="Halaman sebelumnya" title="Halaman sebelumnya"><span aria-hidden="true">←</span></button>
+      <span class="page-nav-count" id="page-count" aria-live="polite">1/7</span>
+      <button class="page-nav-btn next" type="button" id="page-next" aria-label="Lanjut ke halaman berikutnya" title="Halaman berikutnya"><span aria-hidden="true">→</span></button>
+    </nav>
+    <div class="progress-pill" title="Progres belajar tersimpan di perangkat ini">
+      <div class="ring" aria-hidden="true"><span>0%</span></div>
+      <span class="lbl">Progres<br>belajar</span>
+    </div>
+    <button class="fs-toggle" type="button" id="fs-toggle" aria-pressed="false" aria-label="Layar penuh seluruh modul" title="Layar penuh seluruh modul (tombol F)">
+      <span class="fs-icon" aria-hidden="true">⛶</span>
+      <span class="fs-label">Layar Penuh</span>
+    </button>
+  </div>
+</header>
+<main>
+<div class="view active" id="view-beranda">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Kelas VII SMP · Fase D</span>
+      <h1>Belajar Aritmetika Sosial lewat <span class="hl">masalah nyata</span> di sekitarmu.</h1>
+      <p class="hero-lead">Modul interaktif berbasis <strong>Problem Based Learning (PBL)</strong> dengan pendekatan kontekstual. Kamu akan menyelidiki situasi jual-beli, diskon, tabungan, dan kemasan produk, lalu memakainya untuk melatih kemampuan pemecahan masalah matematika.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-view="masalah">Mulai dari Masalah →</button>
+        <button class="btn btn-ghost" data-view="materi">Jelajahi Materi</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>6</strong><span>Submateri</span></div>
+        <div class="stat"><strong>3</strong><span>Masalah kontekstual</span></div>
+        <div class="stat"><strong>8</strong><span>Latihan soal</span></div>
+        <div class="stat"><strong>10</strong><span>Soal kuis</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip chip-1">💡 Untung = HJ − HB</div>
+      <div class="mock-card" aria-hidden="true">
+        <div class="mock-top">
+          <span class="mock-tag">Masalah Kontekstual</span>
+          <span class="mock-dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="mock-title">Kantin Bu Sari</div>
+        <p class="mock-sub">Studi kasus 1 · Untung dan rugi</p>
+        <div class="mock-line"><span>Modal 60 porsi</span><b>Rp500.000</b></div>
+        <div class="mock-line"><span>Terjual 55 porsi × Rp10.000</span><b>Rp550.000</b></div>
+        <div class="mock-line"><span>Pendapatan</span><b>Rp550.000</b></div>
+        <div class="mock-result">
+          <div><span>Hasil penjualan</span><strong>Untung Rp50.000</strong></div>
+          <em>10% dari<br>modal</em>
+        </div>
+      </div>
+      <div class="float-chip chip-2">🎯 Selidiki · Hitung · Simpulkan</div>
+    </div>
+  </section>
+
+  <div class="meta-strip">
+    <div class="meta-inner">
+      <div class="meta-item"><span>Mata Pelajaran</span><strong>Matematika</strong></div>
+      <div class="meta-item"><span>Kelas / Fase</span><strong>VII SMP / D</strong></div>
+      <div class="meta-item"><span>Materi</span><strong>Aritmetika Sosial</strong></div>
+      <div class="meta-item"><span>Model</span><strong>Problem Based Learning</strong></div>
+      <div class="meta-item"><span>Pendekatan</span><strong>Kontekstual</strong></div>
+      <div class="meta-item"><span>Alokasi Waktu</span><strong>4 × 40 menit</strong></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow small">Capaian &amp; Tujuan</span>
+      <h2>Apa yang akan kamu kuasai?</h2>
+      <p>Setelah mengikuti modul ini, kamu diharapkan mampu menggunakan aritmetika sosial untuk memahami dan menyelesaikan persoalan ekonomi sehari-hari secara logis dan teliti.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Tujuan Pembelajaran</h3>
+        <ul class="check-list">
+          <li><span class="tick">✓</span><span>Menjelaskan hubungan harga beli, harga jual, untung, dan rugi.</span></li>
+          <li><span class="tick">✓</span><span>Menghitung persentase untung/rugi, diskon, dan pajak.</span></li>
+          <li><span class="tick">✓</span><span>Menyelesaikan masalah bruto, netto, tara, dan bunga tunggal.</span></li>
+          <li><span class="tick">✓</span><span>Menerapkan langkah pemecahan masalah pada situasi kontekstual.</span></li>
+          <li><span class="tick">✓</span><span>Menunjukkan sikap teliti, jujur, dan kritis dalam keputusan finansial.</span></li>
+        </ul>
+      </div>
+      <div class="card why-card">
+        <h3>Mengapa materi ini penting?</h3>
+        <p>Aritmetika sosial bukan sekadar rumus. Ia muncul saat kamu membandingkan promo, menabung, atau membantu orang tua berjualan.</p>
+        <ul class="why-list">
+          <li><b>Belanja</b> — memilih diskon yang benar-benar lebih murah.</li>
+          <li><b>Menabung</b> — memperkirakan bunga dan waktu mencapai target.</li>
+          <li><b>Berjualan</b> — menentukan harga jual agar untung, tanpa merugikan pembeli.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="section-head">
+      <span class="eyebrow small">Model Pembelajaran</span>
+      <h2>Lima langkah PBL, satu kebiasaan berpikir</h2>
+      <p>Kamu tidak langsung menghafal rumus. Kamu mulai dari masalah, mengorganisasi informasi, menyelidiki, menyajikan solusi, lalu mengevaluasi prosesnya.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Orientasi masalah</h3><p>Mengamati situasi jual-beli nyata dan menemukan hal yang perlu dihitung.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Organisasi belajar</h3><p>Menulis informasi yang diketahui, yang ditanya, dan rencana penyelesaian.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Penyelidikan</h3><p>Menghitung, memodelkan, dan membandingkan strategi bersama teman.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Karya &amp; presentasi</h3><p>Menyusun solusi yang runtut dan menjelaskannya kepada kelompok lain.</p></div>
+      <div class="step"><div class="step-num">5</div><h3>Evaluasi</h3><p>Memeriksa kembali jawaban, mengevaluasi strategi, dan menarik kesimpulan.</p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Pendekatan Kontekstual</h3>
+      <p>Tujuh komponen berikut menempel pada setiap aktivitas di modul ini, dari masalah kantin sampai kuis akhir.</p>
+      <div class="chips">
+        <span class="chip">Konstruktivisme</span>
+        <span class="chip">Inkuiri</span>
+        <span class="chip">Bertanya</span>
+        <span class="chip">Masyarakat belajar</span>
+        <span class="chip">Pemodelan</span>
+        <span class="chip">Refleksi</span>
+        <span class="chip">Penilaian autentik</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-banner">
+      <div>
+        <h3>Siap memulai penyelidikan?</h3>
+        <p>Baca tiga masalah kontekstual, pilih strategimu, lalu gunakan materi dan simulator untuk memeriksa dugaanmu. Di akhir, uji pemahamanmu lewat kuis.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-accent" data-view="masalah">Buka Masalah</button>
+        <button class="btn btn-ghost" data-view="kuis">Coba Kuis</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" id="view-masalah">
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow small">Fase 1 · Orientasi pada Masalah</span>
+      <h2>Tiga masalah kontekstual untuk diselidiki</h2>
+      <p>Bacalah masalah berikut dengan cermat. Catat informasi yang diketahui, tentukan apa yang ditanyakan, lalu susun dugaan awal. Kamu boleh bekerja berpasangan dan menggunakan simulator pada bagian materi untuk memeriksa hasil.</p>
+    </div>
+    <div class="callout" style="margin:0 0 16px">
+      <strong>Langkah pemecahan masalah (Polya):</strong> pahami masalah → susun rencana → laksanakan rencana → periksa kembali. Setiap kartu di bawah menyediakan petunjuk dan pembahasan yang bisa dibuka setelah kamu mencoba sendiri.
+    </div>
+
+    <div class="grid-3">
+      <article class="card problem">
+        <div class="problem-head">
+          <span class="problem-num">01</span>
+          <div><h3>Kantin Sehat Bu Sari</h3><p>Untung, rugi, dan persentase</p></div>
+        </div>
+        <div class="problem-body">
+          <p>Bu Sari membuat 60 porsi nasi goreng dengan modal bahan dan operasional Rp500.000. Ia menjual nasi goreng Rp10.000 per porsi. Hari itu hanya 55 porsi yang terjual, sedangkan 5 porsi sisanya dibagikan kepada siswa yang bertugas piket.</p>
+          <div class="problem-data">
+            <div class="data-item"><span>Modal</span><strong>Rp500.000</strong></div>
+            <div class="data-item"><span>Porsi dibuat</span><strong>60 porsi</strong></div>
+            <div class="data-item"><span>Harga jual</span><strong>Rp10.000 / porsi</strong></div>
+            <div class="data-item"><span>Terjual</span><strong>55 porsi</strong></div>
+          </div>
+          <p style="font-weight:800;font-size:.78rem;color:#344054">Pertanyaan penyelidikan:</p>
+          <ol class="q-list">
+            <li>Berapa pendapatan Bu Sari hari itu?</li>
+            <li>Apakah Bu Sari untung atau rugi? Berapa besarannya?</li>
+            <li>Berapa persentase untung/rugi terhadap modal?</li>
+            <li>Berapa persentase untung jika seluruh 60 porsi terjual? Mengapa hasilnya berbeda?</li>
+          </ol>
+          <details class="acc">
+            <summary>Petunjuk</summary>
+            <div class="acc-body"><p>Hitung pendapatan dari 55 porsi yang terjual, lalu bandingkan dengan modal. Ingat, 5 porsi yang tidak terjual tetap termasuk biaya produksi.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Pembahasan</summary>
+            <div class="acc-body">
+              <ol class="steps-list">
+                <li>Pendapatan = 55 × Rp10.000 = <strong>Rp550.000</strong>.</li>
+                <li>Karena Rp550.000 &gt; Rp500.000, Bu Sari <strong>untung Rp50.000</strong>.</li>
+                <li>Persentase untung = 50.000/500.000 × 100% = <strong>10%</strong>.</li>
+                <li>Jika 60 porsi terjual: pendapatan Rp600.000, untung Rp100.000 = <strong>20%</strong>. Selisih 5 porsi yang tidak terjual menurunkan persentase untung hingga 10 poin persentase.</li>
+              </ol>
+            </div>
+          </details>
+          <div class="problem-link"><button class="btn btn-soft btn-sm" data-open-topic="0">Buka materi untung &amp; rugi →</button></div>
+        </div>
+      </article>
+
+      <article class="card problem">
+        <div class="problem-head">
+          <span class="problem-num">02</span>
+          <div><h3>Promo Toko Buku</h3><p>Diskon berlapis</p></div>
+        </div>
+        <div class="problem-body">
+          <p>Sebuah buku pelajaran berharga Rp200.000. Toko A menawarkan promo “diskon 20% + 10%”, sedangkan Toko B memberikan diskon langsung 30%. Dina ingin membeli buku yang sama dan ingin memilih promo yang paling menguntungkan.</p>
+          <div class="problem-data">
+            <div class="data-item"><span>Harga awal</span><strong>Rp200.000</strong></div>
+            <div class="data-item"><span>Promo Toko A</span><strong>20% + 10%</strong></div>
+            <div class="data-item"><span>Promo Toko B</span><strong>Diskon 30%</strong></div>
+            <div class="data-item"><span>Yang dicari</span><strong>Harga terendah</strong></div>
+          </div>
+          <p style="font-weight:800;font-size:.78rem;color:#344054">Pertanyaan penyelidikan:</p>
+          <ol class="q-list">
+            <li>Berapa harga buku di Toko A setelah kedua diskon?</li>
+            <li>Berapa harga buku di Toko B?</li>
+            <li>Promo mana yang lebih murah? Berapa selisihnya?</li>
+            <li>Mengapa “20% + 10%” tidak sama dengan 30%?</li>
+          </ol>
+          <details class="acc">
+            <summary>Petunjuk</summary>
+            <div class="acc-body"><p>Diskon kedua dihitung dari harga <em>setelah</em> diskon pertama, bukan dari harga awal. Hitung bertahap: kurangi 20% dahulu, lalu kurangi 10% dari hasilnya.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Pembahasan</summary>
+            <div class="acc-body">
+              <ol class="steps-list">
+                <li>Toko A: Rp200.000 × 80% = Rp160.000, lalu Rp160.000 × 90% = <strong>Rp144.000</strong>.</li>
+                <li>Toko B: Rp200.000 × 70% = <strong>Rp140.000</strong>.</li>
+                <li>Toko B lebih murah <strong>Rp4.000</strong>.</li>
+                <li>Diskon kedua hanya berlaku pada harga yang sudah berkurang, sehingga total potongannya 28%, bukan 30%.</li>
+              </ol>
+            </div>
+          </details>
+          <div class="problem-link"><button class="btn btn-soft btn-sm" data-open-topic="2">Buka materi diskon →</button></div>
+        </div>
+      </article>
+
+      <article class="card problem">
+        <div class="problem-head">
+          <span class="problem-num">03</span>
+          <div><h3>Koperasi Sekolah</h3><p>Bunga tunggal</p></div>
+        </div>
+        <div class="problem-body">
+          <p>Sekar menabung Rp1.500.000 di koperasi sekolah dengan bunga tunggal 8% per tahun. Setelah 9 bulan, ia ingin membeli sepatu seharga Rp1.600.000 menggunakan seluruh tabungannya.</p>
+          <div class="problem-data">
+            <div class="data-item"><span>Modal tabungan</span><strong>Rp1.500.000</strong></div>
+            <div class="data-item"><span>Bunga</span><strong>8% / tahun</strong></div>
+            <div class="data-item"><span>Lama menabung</span><strong>9 bulan</strong></div>
+            <div class="data-item"><span>Harga sepatu</span><strong>Rp1.600.000</strong></div>
+          </div>
+          <p style="font-weight:800;font-size:.78rem;color:#344054">Pertanyaan penyelidikan:</p>
+          <ol class="q-list">
+            <li>Berapa bunga yang diperoleh Sekar setelah 9 bulan?</li>
+            <li>Berapa total tabungan Sekar saat itu?</li>
+            <li>Apakah uangnya cukup untuk membeli sepatu?</li>
+            <li>Paling sedikit berapa bulan Sekar harus menabung agar uangnya cukup?</li>
+          </ol>
+          <details class="acc">
+            <summary>Petunjuk</summary>
+            <div class="acc-body"><p>Bunga tunggal dihitung dari modal awal. Karena waktunya 9 bulan, gunakan t = 9/12 tahun pada rumus B = M × i × t.</p></div>
+          </details>
+          <details class="acc">
+            <summary>Pembahasan</summary>
+            <div class="acc-body">
+              <ol class="steps-list">
+                <li>Bunga = 1.500.000 × 8% × 9/12 = <strong>Rp90.000</strong>.</li>
+                <li>Total tabungan = 1.500.000 + 90.000 = <strong>Rp1.590.000</strong>.</li>
+                <li>Rp1.590.000 &lt; Rp1.600.000, jadi uang Sekar <strong>kurang Rp10.000</strong>.</li>
+                <li>Butuh bunga Rp100.000. Waktu = 100.000/(1.500.000 × 0,08) = 0,833 tahun ≈ <strong>10 bulan</strong>.</li>
+              </ol>
+            </div>
+          </details>
+          <div class="problem-link"><button class="btn btn-soft btn-sm" data-open-topic="4">Buka materi bunga tunggal →</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="card" style="background:linear-gradient(135deg,#fff,#f8fdfc);border-color:#cfe9e4">
+      <h3>Setelah menyelidiki: presentasikan hasilmu</h3>
+      <p>Pilih satu masalah, lalu siapkan presentasi singkat berisi: (1) informasi yang diketahui, (2) strategi yang dipilih, (3) perhitungan, (4) kesimpulan, dan (5) pemeriksaan kembali. Bandingkan strategimu dengan kelompok lain — apakah ada cara yang lebih efisien?</p>
+    </div>
+  </section>
+</div>
+<div class="view" id="view-materi">
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow small">Fase 3 · Penyelidikan</span>
+      <h2>Materi dan simulator aritmetika sosial</h2>
+      <p>Geser antar slide dengan tombol <strong>Kembali</strong> dan <strong>Lanjut</strong> di bagian atas slide, atau pilih submateri di samping. Setiap slide memuat konsep, rumus, contoh, simulator interaktif, dan satu soal cek konsep. Gunakan simulator untuk menguji dugaanmu sebelum menghitung manual.</p>
+    </div>
+
+    <div class="materi-layout">
+      <aside class="topic-nav" role="tablist" aria-label="Daftar submateri">
+        <button class="topic-btn active" data-topic="0" role="tab" aria-selected="true"><span class="n">1</span> Harga beli &amp; harga jual</button>
+        <button class="topic-btn" data-topic="1" role="tab" aria-selected="false"><span class="n">2</span> Persentase untung &amp; rugi</button>
+        <button class="topic-btn" data-topic="2" role="tab" aria-selected="false"><span class="n">3</span> Diskon</button>
+        <button class="topic-btn" data-topic="3" role="tab" aria-selected="false"><span class="n">4</span> Bruto, netto, tara</button>
+        <button class="topic-btn" data-topic="4" role="tab" aria-selected="false"><span class="n">5</span> Bunga tunggal</button>
+        <button class="topic-btn" data-topic="5" role="tab" aria-selected="false"><span class="n">6</span> Pajak &amp; rangkuman</button>
+      </aside>
+
+      <div class="topic-content" id="topic-content">
+        <div class="deck-bar">
+          <div class="deck-progress" id="topic-progress" aria-hidden="true"></div>
+          <button class="deck-arrow" type="button" id="topic-prev" aria-label="Kembali ke materi sebelumnya"><span aria-hidden="true">←</span><span class="deck-arrow-label">Kembali</span></button>
+          <div class="deck-status">
+            <div class="deck-dots" id="topic-dots" role="tablist" aria-label="Navigasi slide materi"></div>
+            <span class="topic-pos" id="topic-pos" aria-live="polite">Materi 1 dari 6</span>
+          </div>
+          <button class="deck-arrow next" type="button" id="topic-next" aria-label="Lanjut ke materi berikutnya"><span class="deck-arrow-label">Lanjut</span><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="deck-viewport" id="topic-viewport" data-dir="next">
+        <div class="topic-pane active" id="topic-0" role="tabpanel">
+          <span class="topic-kicker">Materi 1 · Konsep dasar</span>
+          <h2>Harga Beli, Harga Jual, Untung, dan Rugi</h2>
+          <p class="lead"><strong>Harga beli (HB)</strong> adalah modal yang dikeluarkan penjual. <strong>Harga jual (HJ)</strong> adalah uang yang diterima dari pembeli. Selisih keduanya menentukan apakah penjual untung, rugi, atau impas.</p>
+          <div class="formula-box">
+            <div class="formula"><span>Untung</span><strong>U = HJ − HB<br>(jika HJ &gt; HB)</strong></div>
+            <div class="formula"><span>Rugi</span><strong>R = HB − HJ<br>(jika HB &gt; HJ)</strong></div>
+            <div class="formula"><span>Impas</span><strong>HJ = HB<br>(tidak untung/rugi)</strong></div>
+          </div>
+          <div class="example">
+            <strong>Contoh:</strong> Pak Rudi membeli satu kardus air mineral Rp48.000, lalu menjual seluruhnya Rp60.000.
+            <p>Untung = 60.000 − 48.000 = Rp12.000. Persentase untung = 12.000/48.000 × 100% = 25%.</p>
+          </div>
+          <div class="sim">
+            <div class="sim-head"><h3>Coba simulator untung/rugi</h3><span class="sim-badge">Interaktif</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="u-hb">Harga beli (modal)</label><div class="input-wrap has-prefix"><span class="prefix">Rp</span><input id="u-hb" type="number" min="0" step="500" value="40000" inputmode="numeric"></div></div>
+              <div class="field"><label for="u-hj">Harga jual</label><div class="input-wrap has-prefix"><span class="prefix">Rp</span><input id="u-hj" type="number" min="0" step="500" value="50000" inputmode="numeric"></div></div>
+            </div>
+            <div class="bars">
+              <div class="bar-row"><span>Harga beli</span><div class="bar-track"><div class="bar-fill" id="u-bar-buy" style="width:80%"></div></div><b id="u-val-buy">Rp40.000</b></div>
+              <div class="bar-row"><span>Harga jual</span><div class="bar-track"><div class="bar-fill sell" id="u-bar-sell" style="width:100%"></div></div><b id="u-val-sell">Rp50.000</b></div>
+            </div>
+            <div class="sim-result" id="u-result">
+              <div><div class="label">Keuntungan</div><div class="value">Rp10.000</div></div>
+              <div class="note">Setara 25% dari harga beli.</div>
+            </div>
+          </div>
+          <div class="mini-check" data-answer="b" data-explain="Harga jual lebih rendah dari harga beli, jadi rugi Rp5.000.">
+            <span class="qtag">Cek konsep</span>
+            <p>Seorang siswa membeli buku Rp25.000 dan menjualnya Rp20.000. Hasilnya adalah ...</p>
+            <div class="mini-options">
+              <button class="mini-opt" data-opt="a">Untung Rp5.000</button>
+              <button class="mini-opt" data-opt="b">Rugi Rp5.000</button>
+              <button class="mini-opt" data-opt="c">Impas</button>
+            </div>
+            <p class="mini-feedback"></p>
+          </div>
+        </div>
+
+        <div class="topic-pane" id="topic-1" role="tabpanel">
+          <span class="topic-kicker">Materi 2 · Perbandingan</span>
+          <h2>Persentase Untung dan Rugi</h2>
+          <p class="lead">Persentase untung atau rugi selalu dibandingkan dengan <strong>harga beli</strong>, bukan harga jual. Dengan begitu, penjual dapat membandingkan keuntungan dari barang yang harganya berbeda.</p>
+          <div class="formula-box">
+            <div class="formula"><span>Persentase untung</span><strong>%U = U/HB × 100%</strong></div>
+            <div class="formula"><span>Persentase rugi</span><strong>%R = R/HB × 100%</strong></div>
+            <div class="formula"><span>Harga jual jika untung</span><strong>HJ = HB × (1 + %U)</strong></div>
+            <div class="formula"><span>Harga beli dari HJ</span><strong>HB = HJ : (1 + %U)</strong></div>
+          </div>
+          <div class="example">
+            <strong>Contoh 1:</strong> Modal Rp250.000 dan untung 20%.
+            <p>HJ = 250.000 × 1,2 = Rp300.000.</p>
+            <strong style="display:block;margin-top:8px">Contoh 2:</strong> Barang dijual Rp240.000 dengan rugi 20%.
+            <p>HJ = 80% × HB, sehingga HB = 240.000 : 0,8 = Rp300.000.</p>
+          </div>
+          <div class="sim">
+            <div class="sim-head"><h3>Simulator persentase</h3><span class="sim-badge">HB &amp; HJ</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="p-hb">Harga beli</label><div class="input-wrap has-prefix"><span class="prefix">Rp</span><input id="p-hb" type="number" min="0" step="500" value="80000" inputmode="numeric"></div></div>
+              <div class="field"><label for="p-hj">Harga jual</label><div class="input-wrap has-prefix"><span class="prefix">Rp</span><input id="p-hj" type="number" min="0" step="500" value="100000" inputmode="numeric"></div></div>
+            </div>
+            <div class="sim-result" id="p-result">
+              <div><div class="label">Persentase untung</div><div class="value">25%</div></div>
+              <div class="note">Nominal untung Rp20.000.</div>
+            </div>
+          </div>
+          <div class="sim">
+            <div class="sim-head"><h3>Simulator harga jual</h3><span class="sim-badge">Target untung</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="t-hb">Harga beli</label><div class="input-wrap has-prefix"><span class="prefix">Rp</span><input id="t-hb" type="number" min="0" step="500" value="200000" inputmode="numeric"></div></div>
+              <div class="field"><label for="t-percent">Target untung (%)</label><input id="t-percent" type="number" min="0" max="200" step="1" value="15" inputmode="decimal"></div>
+            </div>
+            <div class="sim-result" id="t-result">
+              <div><div class="label">Harga jual yang disarankan</div><div class="value">Rp230.000</div></div>
+              <div class="note">Untung Rp30.000 (15%).</div>
+            </div>
+          </div>
+          <div class="mini-check" data-answer="b" data-explain="Untung = 20% × 50.000 = 10.000.">
+            <span class="qtag">Cek konsep</span>
+            <p>Keuntungan 20% dari harga beli Rp50.000 adalah ...</p>
+            <div class="mini-options">
+              <button class="mini-opt" data-opt="a">Rp5.000</button>
+              <button class="mini-opt" data-opt="b">Rp10.000</button>
+              <button class="mini-opt" data-opt="c">Rp12.000</button>
+            </div>
+            <p class="mini-feedback"></p>
+          </div>
+        </div>
+
+        <div class="topic-pane" id="topic-2" role="tabpanel">
+          <span class="topic-kicker">Materi 3 · Potongan harga</span>
+          <h2>Diskon</h2>
+          <p class="lead">Diskon adalah potongan harga yang diberikan penjual. Jika diskon 25%, pembeli hanya membayar 75% dari harga awal. Diskon berlapis dihitung bertahap, bukan dijumlahkan.</p>
+          <div class="formula-box">
+            <div class="formula"><span>Besar diskon</span><strong>D = %diskon × harga awal</strong></div>
+            <div class="formula"><span>Harga bayar</span><strong>HBayar = (100% − %diskon) × harga awal</strong></div>
+          </div>
+          <div class="example">
+            <strong>Contoh:</strong> Harga tas Rp320.000 mendapat diskon 25%.
+            <p>Diskon = 25% × 320.000 = Rp80.000. Harga bayar = 320.000 − 80.000 = Rp240.000.</p>
+          </div>
+          <div class="sim">
+            <div class="sim-head"><h3>Simulator diskon</h3><span class="sim-badge">Geser diskon</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="d-price">Harga awal</label><div class="input-wrap has-prefix"><span class="prefix">Rp</span><input id="d-price" type="number" min="0" step="1000" value="250000" inputmode="numeric"></div></div>
+              <div class="field"><label for="d-range">Besar diskon</label><div class="range-row"><input id="d-range" type="range" min="0" max="90" step="5" value="20" aria-label="Besar diskon"><output id="d-output">20%</output></div></div>
+            </div>
+            <div class="bars"><div class="bar-row"><span>Harga bayar</span><div class="bar-track"><div class="bar-fill sell" id="d-bar" style="width:80%"></div></div><b id="d-final">Rp200.000</b></div></div>
+            <div class="sim-result" id="d-result">
+              <div><div class="label">Harga setelah diskon</div><div class="value">Rp200.000</div></div>
+              <div class="note">Kamu hemat Rp50.000.</div>
+            </div>
+          </div>
+          <div class="callout"><strong>Waspada diskon berlapis!</strong> Diskon 20% + 10% bukan 30%. Diskon kedua dihitung dari harga setelah diskon pertama. Total potongan sebenarnya 28%.</div>
+          <div class="mini-check" data-answer="b" data-explain="Harga bayar = 60% × 150.000 = 90.000.">
+            <span class="qtag">Cek konsep</span>
+            <p>Harga Rp150.000 mendapat diskon 40%. Harga yang dibayar adalah ...</p>
+            <div class="mini-options">
+              <button class="mini-opt" data-opt="a">Rp60.000</button>
+              <button class="mini-opt" data-opt="b">Rp90.000</button>
+              <button class="mini-opt" data-opt="c">Rp110.000</button>
+            </div>
+            <p class="mini-feedback"></p>
+          </div>
+        </div>
+        <div class="topic-pane" id="topic-3" role="tabpanel">
+          <span class="topic-kicker">Materi 4 · Kemasan produk</span>
+          <h2>Bruto, Netto, dan Tara</h2>
+          <p class="lead"><strong>Bruto</strong> adalah berat kotor (isi + kemasan), <strong>netto</strong> adalah berat bersih isi, dan <strong>tara</strong> adalah berat kemasan. Ketiganya sering muncul pada karung beras, kaleng susu, atau box makanan.</p>
+          <div class="formula-box">
+            <div class="formula"><span>Hubungan utama</span><strong>Bruto = Netto + Tara</strong></div>
+            <div class="formula"><span>Tara</span><strong>Tara = %tara × Bruto</strong></div>
+            <div class="formula"><span>Netto</span><strong>Netto = Bruto − Tara</strong></div>
+          </div>
+          <div class="example">
+            <strong>Contoh:</strong> Sebuah karung beras memiliki bruto 50 kg dan tara 2%.
+            <p>Tara = 2% × 50 = 1 kg. Netto = 50 − 1 = 49 kg.</p>
+          </div>
+          <div class="sim">
+            <div class="sim-head"><h3>Simulator bruto–netto–tara</h3><span class="sim-badge">Geser tara</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="b-bruto">Bruto (kg)</label><input id="b-bruto" type="number" min="0" step="1" value="50" inputmode="decimal"></div>
+              <div class="field"><label for="b-range">Persentase tara</label><div class="range-row"><input id="b-range" type="range" min="0" max="30" step="0.5" value="2" aria-label="Persentase tara"><output id="b-output">2%</output></div></div>
+            </div>
+            <div class="bars"><div class="bar-row"><span>Netto</span><div class="bar-track"><div class="bar-fill sell" id="b-bar" style="width:98%"></div></div><b id="b-netto">49 kg</b></div></div>
+            <div class="sim-result" id="b-result">
+              <div><div class="label">Netto</div><div class="value">49 kg</div></div>
+              <div class="note">Tara 1 kg dari bruto 50 kg.</div>
+            </div>
+          </div>
+          <div class="mini-check" data-answer="b" data-explain="Tara = 5% × 40 = 2 kg, sehingga netto = 40 − 2 = 38 kg.">
+            <span class="qtag">Cek konsep</span>
+            <p>Bruto 40 kg dengan tara 5%. Netto-nya adalah ...</p>
+            <div class="mini-options">
+              <button class="mini-opt" data-opt="a">35 kg</button>
+              <button class="mini-opt" data-opt="b">38 kg</button>
+              <button class="mini-opt" data-opt="c">39 kg</button>
+            </div>
+            <p class="mini-feedback"></p>
+          </div>
+        </div>
+
+        <div class="topic-pane" id="topic-4" role="tabpanel">
+          <span class="topic-kicker">Materi 5 · Tabungan &amp; pinjaman</span>
+          <h2>Bunga Tunggal</h2>
+          <p class="lead">Bunga tunggal dihitung hanya dari modal awal, tidak dari saldo yang sudah bertambah. Pada tabungan, bunga menambah saldo; pada pinjaman, bunga menambah jumlah yang harus dikembalikan.</p>
+          <div class="formula-box">
+            <div class="formula"><span>Bunga tunggal</span><strong>B = M × i × t</strong></div>
+            <div class="formula"><span>Total tabungan</span><strong>Total = M + B</strong></div>
+            <div class="formula"><span>Waktu dalam bulan</span><strong>t = bulan/12 tahun</strong></div>
+          </div>
+          <div class="example">
+            <strong>Contoh:</strong> Modal Rp2.000.000 ditabung dengan bunga 9% per tahun selama 4 bulan.
+            <p>B = 2.000.000 × 9% × 4/12 = Rp60.000. Total tabungan = Rp2.060.000.</p>
+          </div>
+          <div class="sim">
+            <div class="sim-head"><h3>Simulator bunga tunggal</h3><span class="sim-badge">Hitung otomatis</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="i-modal">Modal awal</label><div class="input-wrap has-prefix"><span class="prefix">Rp</span><input id="i-modal" type="number" min="0" step="10000" value="1200000" inputmode="numeric"></div></div>
+              <div class="field"><label for="i-rate">Bunga per tahun (%)</label><input id="i-rate" type="number" min="0" max="100" step="0.1" value="6" inputmode="decimal"></div>
+              <div class="field"><label for="i-dur">Lama menabung</label><input id="i-dur" type="number" min="0" step="1" value="8" inputmode="decimal"></div>
+              <div class="field"><label for="i-unit">Satuan waktu</label><select id="i-unit"><option value="bulan" selected>bulan</option><option value="tahun">tahun</option></select></div>
+            </div>
+            <div class="sim-result" id="i-result">
+              <div><div class="label">Total tabungan</div><div class="value">Rp1.248.000</div></div>
+              <div class="note">Bunga Rp48.000.</div>
+            </div>
+          </div>
+          <div class="mini-check" data-answer="a" data-explain="Bunga = 1.000.000 × 12% × 6/12 = 60.000.">
+            <span class="qtag">Cek konsep</span>
+            <p>Bunga 12% per tahun dari modal Rp1.000.000 selama 6 bulan adalah ...</p>
+            <div class="mini-options">
+              <button class="mini-opt" data-opt="a">Rp60.000</button>
+              <button class="mini-opt" data-opt="b">Rp120.000</button>
+              <button class="mini-opt" data-opt="c">Rp12.000</button>
+            </div>
+            <p class="mini-feedback"></p>
+          </div>
+        </div>
+
+        <div class="topic-pane" id="topic-5" role="tabpanel">
+          <span class="topic-kicker">Materi 6 · Pajak &amp; rangkuman</span>
+          <h2>Pajak Pertambahan Nilai (PPN)</h2>
+          <p class="lead">Pajak adalah iuran wajib kepada negara. Pada pembelian barang, PPN ditambahkan ke harga barang. Jika PPN 11%, pembeli membayar 111% dari harga sebelum pajak.</p>
+          <div class="formula-box">
+            <div class="formula"><span>Besar PPN</span><strong>PPN = %PPN × harga barang</strong></div>
+            <div class="formula"><span>Harga dibayar</span><strong>Bayar = harga + PPN</strong></div>
+          </div>
+          <div class="example">
+            <strong>Contoh:</strong> Harga barang Rp400.000 dengan PPN 11%.
+            <p>PPN = 11% × 400.000 = Rp44.000. Harga bayar = 400.000 + 44.000 = Rp444.000.</p>
+          </div>
+          <div class="sim">
+            <div class="sim-head"><h3>Simulator PPN</h3><span class="sim-badge">Hitung otomatis</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="x-price">Harga sebelum pajak</label><div class="input-wrap has-prefix"><span class="prefix">Rp</span><input id="x-price" type="number" min="0" step="1000" value="200000" inputmode="numeric"></div></div>
+              <div class="field"><label for="x-rate">Tarif PPN (%)</label><input id="x-rate" type="number" min="0" max="30" step="0.5" value="11" inputmode="decimal"></div>
+            </div>
+            <div class="sim-result" id="x-result">
+              <div><div class="label">Harga setelah pajak</div><div class="value">Rp222.000</div></div>
+              <div class="note">PPN Rp22.000.</div>
+            </div>
+          </div>
+          <div class="mini-check" data-answer="c" data-explain="PPN = 10% × 150.000 = 15.000.">
+            <span class="qtag">Cek konsep</span>
+            <p>PPN 10% dari harga Rp150.000 adalah ...</p>
+            <div class="mini-options">
+              <button class="mini-opt" data-opt="a">Rp10.000</button>
+              <button class="mini-opt" data-opt="b">Rp12.500</button>
+              <button class="mini-opt" data-opt="c">Rp15.000</button>
+            </div>
+            <p class="mini-feedback"></p>
+          </div>
+          <h3 style="font-size:.95rem;margin:20px 0 2px">Rangkuman rumus penting</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Konsep</th><th>Rumus</th></tr></thead>
+              <tbody>
+                <tr><td>Untung</td><td><strong>HJ − HB</strong></td></tr>
+                <tr><td>Rugi</td><td><strong>HB − HJ</strong></td></tr>
+                <tr><td>Persentase untung</td><td><strong>U/HB × 100%</strong></td></tr>
+                <tr><td>Persentase rugi</td><td><strong>R/HB × 100%</strong></td></tr>
+                <tr><td>Harga setelah diskon</td><td><strong>(100% − d) × harga awal</strong></td></tr>
+                <tr><td>Bruto</td><td><strong>Netto + Tara</strong></td></tr>
+                <tr><td>Bunga tunggal</td><td><strong>M × i × t</strong></td></tr>
+                <tr><td>Harga setelah PPN</td><td><strong>Harga + (%PPN × harga)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" id="view-permainan">
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow small">Aktivitas Interaktif</span>
+      <h2>Permainan Aritmetika Sosial</h2>
+      <p>Perkuat pemahamanmu lewat permainan <strong>Warung Juara</strong>. Mainkan setelah belajar materi, sebelum mengerjakan latihan soal.</p>
+    </div>
+
+    <div class="game-wrap">
+      <div class="game-qr-card">
+        <h3 style="margin:0 0 4px;font-size:1rem;">Kode QR Game</h3>
+        <p style="margin:0;font-size:11px;color:#667085;line-height:1.6;">Pindai untuk membuka game di perangkat lain.</p>
+        <button type="button" class="qr-frame" data-qr-zoom aria-label="Perbesar Kode QR game untuk layar penuh" title="Klik untuk memperbesar (layar penuh)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 25 25" aria-label="QR code game-aritmetika-sosial.html">
+            <title>QR Code - game-aritmetika-sosial.html</title>
+            <rect style="fill:#ffffff" x="0" y="0" width="25" height="25" />
+            <g style="fill:#0b3b38">
+              <path d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 10,0 l 1,0 0,1 -1,0 z M 12,0 l 1,0 0,1 -1,0 z M 13,0 l 1,0 0,1 -1,0 z M 16,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 21,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 24,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 8,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 13,1 l 1,0 0,1 -1,0 z M 14,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 16,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 24,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 12,2 l 1,0 0,1 -1,0 z M 14,2 l 1,0 0,1 -1,0 z M 18,2 l 1,0 0,1 -1,0 z M 20,2 l 1,0 0,1 -1,0 z M 21,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 9,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 12,3 l 1,0 0,1 -1,0 z M 13,3 l 1,0 0,1 -1,0 z M 14,3 l 1,0 0,1 -1,0 z M 15,3 l 1,0 0,1 -1,0 z M 16,3 l 1,0 0,1 -1,0 z M 18,3 l 1,0 0,1 -1,0 z M 20,3 l 1,0 0,1 -1,0 z M 21,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 24,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 9,4 l 1,0 0,1 -1,0 z M 14,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 21,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 11,5 l 1,0 0,1 -1,0 z M 12,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 16,5 l 1,0 0,1 -1,0 z M 18,5 l 1,0 0,1 -1,0 z M 24,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 19,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 21,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 23,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 9,7 l 1,0 0,1 -1,0 z M 10,7 l 1,0 0,1 -1,0 z M 11,7 l 1,0 0,1 -1,0 z M 14,7 l 1,0 0,1 -1,0 z M 15,7 l 1,0 0,1 -1,0 z M 16,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 1,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 7,8 l 1,0 0,1 -1,0 z M 8,8 l 1,0 0,1 -1,0 z M 9,8 l 1,0 0,1 -1,0 z M 11,8 l 1,0 0,1 -1,0 z M 12,8 l 1,0 0,1 -1,0 z M 13,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 17,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 21,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 0,9 l 1,0 0,1 -1,0 z M 1,9 l 1,0 0,1 -1,0 z M 3,9 l 1,0 0,1 -1,0 z M 7,9 l 1,0 0,1 -1,0 z M 8,9 l 1,0 0,1 -1,0 z M 10,9 l 1,0 0,1 -1,0 z M 12,9 l 1,0 0,1 -1,0 z M 13,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 22,9 l 1,0 0,1 -1,0 z M 0,10 l 1,0 0,1 -1,0 z M 2,10 l 1,0 0,1 -1,0 z M 3,10 l 1,0 0,1 -1,0 z M 4,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 10,10 l 1,0 0,1 -1,0 z M 12,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 16,10 l 1,0 0,1 -1,0 z M 17,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 24,10 l 1,0 0,1 -1,0 z M 1,11 l 1,0 0,1 -1,0 z M 3,11 l 1,0 0,1 -1,0 z M 5,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 15,11 l 1,0 0,1 -1,0 z M 17,11 l 1,0 0,1 -1,0 z M 18,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 23,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 0,12 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 2,12 l 1,0 0,1 -1,0 z M 5,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 7,12 l 1,0 0,1 -1,0 z M 8,12 l 1,0 0,1 -1,0 z M 9,12 l 1,0 0,1 -1,0 z M 10,12 l 1,0 0,1 -1,0 z M 11,12 l 1,0 0,1 -1,0 z M 12,12 l 1,0 0,1 -1,0 z M 13,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 15,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 18,12 l 1,0 0,1 -1,0 z M 19,12 l 1,0 0,1 -1,0 z M 20,12 l 1,0 0,1 -1,0 z M 21,12 l 1,0 0,1 -1,0 z M 22,12 l 1,0 0,1 -1,0 z M 24,12 l 1,0 0,1 -1,0 z M 0,13 l 1,0 0,1 -1,0 z M 2,13 l 1,0 0,1 -1,0 z M 3,13 l 1,0 0,1 -1,0 z M 5,13 l 1,0 0,1 -1,0 z M 7,13 l 1,0 0,1 -1,0 z M 11,13 l 1,0 0,1 -1,0 z M 16,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 4,14 l 1,0 0,1 -1,0 z M 5,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 9,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 16,14 l 1,0 0,1 -1,0 z M 17,14 l 1,0 0,1 -1,0 z M 18,14 l 1,0 0,1 -1,0 z M 19,14 l 1,0 0,1 -1,0 z M 23,14 l 1,0 0,1 -1,0 z M 24,14 l 1,0 0,1 -1,0 z M 0,15 l 1,0 0,1 -1,0 z M 3,15 l 1,0 0,1 -1,0 z M 4,15 l 1,0 0,1 -1,0 z M 5,15 l 1,0 0,1 -1,0 z M 8,15 l 1,0 0,1 -1,0 z M 14,15 l 1,0 0,1 -1,0 z M 17,15 l 1,0 0,1 -1,0 z M 18,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 21,15 l 1,0 0,1 -1,0 z M 23,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 3,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 7,16 l 1,0 0,1 -1,0 z M 11,16 l 1,0 0,1 -1,0 z M 12,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 14,16 l 1,0 0,1 -1,0 z M 16,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 18,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 20,16 l 1,0 0,1 -1,0 z M 21,16 l 1,0 0,1 -1,0 z M 22,16 l 1,0 0,1 -1,0 z M 23,16 l 1,0 0,1 -1,0 z M 24,16 l 1,0 0,1 -1,0 z M 8,17 l 1,0 0,1 -1,0 z M 10,17 l 1,0 0,1 -1,0 z M 11,17 l 1,0 0,1 -1,0 z M 13,17 l 1,0 0,1 -1,0 z M 15,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 22,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 1,18 l 1,0 0,1 -1,0 z M 2,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 4,18 l 1,0 0,1 -1,0 z M 5,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 8,18 l 1,0 0,1 -1,0 z M 9,18 l 1,0 0,1 -1,0 z M 10,18 l 1,0 0,1 -1,0 z M 12,18 l 1,0 0,1 -1,0 z M 14,18 l 1,0 0,1 -1,0 z M 16,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 24,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 6,19 l 1,0 0,1 -1,0 z M 10,19 l 1,0 0,1 -1,0 z M 16,19 l 1,0 0,1 -1,0 z M 20,19 l 1,0 0,1 -1,0 z M 23,19 l 1,0 0,1 -1,0 z M 0,20 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 4,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 8,20 l 1,0 0,1 -1,0 z M 10,20 l 1,0 0,1 -1,0 z M 13,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 16,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 18,20 l 1,0 0,1 -1,0 z M 19,20 l 1,0 0,1 -1,0 z M 20,20 l 1,0 0,1 -1,0 z M 21,20 l 1,0 0,1 -1,0 z M 22,20 l 1,0 0,1 -1,0 z M 0,21 l 1,0 0,1 -1,0 z M 2,21 l 1,0 0,1 -1,0 z M 3,21 l 1,0 0,1 -1,0 z M 4,21 l 1,0 0,1 -1,0 z M 6,21 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 13,21 l 1,0 0,1 -1,0 z M 17,21 l 1,0 0,1 -1,0 z M 18,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 21,21 l 1,0 0,1 -1,0 z M 23,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 12,22 l 1,0 0,1 -1,0 z M 13,22 l 1,0 0,1 -1,0 z M 14,22 l 1,0 0,1 -1,0 z M 15,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 17,22 l 1,0 0,1 -1,0 z M 19,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 6,23 l 1,0 0,1 -1,0 z M 8,23 l 1,0 0,1 -1,0 z M 9,23 l 1,0 0,1 -1,0 z M 10,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 15,23 l 1,0 0,1 -1,0 z M 16,23 l 1,0 0,1 -1,0 z M 17,23 l 1,0 0,1 -1,0 z M 18,23 l 1,0 0,1 -1,0 z M 20,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 1,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 5,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 9,24 l 1,0 0,1 -1,0 z M 10,24 l 1,0 0,1 -1,0 z M 11,24 l 1,0 0,1 -1,0 z M 12,24 l 1,0 0,1 -1,0 z M 13,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 18,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z" />
+            </g>
+          </svg>
+        </button>
+        <a class="qr-file" href="game-aritmetika-sosial.html" target="_blank" rel="noopener" title="Buka game Warung Juara">game-aritmetika-sosial.html</a>
+        <button type="button" class="btn btn-soft qr-zoom-open" data-qr-zoom>⛶ Perbesar QR</button>
+        <p class="qr-note">Letakkan file game di folder yang sama dengan modul ini agar tombol "Buka Game" berfungsi.</p>
+      </div>
+
+      <div class="game-info">
+        <div class="game-card">
+          <h3>Warung Juara — Petualangan Aritmetika Sosial</h3>
+          <p>Game kuis bertingkat bertema warung/jual-beli. Siswa menjawab soal aritmetika sosial untuk mengumpulkan skor dan bintang, menjaga nyawa, serta membuka level berikutnya sampai level Boss.</p>
+          <div class="game-levels" aria-label="Daftar level game">
+            <div class="game-level"><span class="gl-badge">1</span><span><b>Untung &amp; Rugi</b> — hitung keuntungan/kerugian dagangan.</span></div>
+            <div class="game-level"><span class="gl-badge">2</span><span><b>Diskon</b> — hitung potongan harga dan harga bayar.</span></div>
+            <div class="game-level"><span class="gl-badge">3</span><span><b>Pajak</b> — hitung pajak belanja dan total bayar.</span></div>
+            <div class="game-level"><span class="gl-badge">4</span><span><b>Bruto, Tara, Neto</b> — hitung berat kotor, kemasan, dan bersih.</span></div>
+            <div class="game-level"><span class="gl-badge">5</span><span><b>Bunga Tunggal</b> — hitung bunga tabungan dan total uang.</span></div>
+            <div class="game-level"><span class="gl-badge">6</span><span><b>Tantangan Juragan (Boss)</b> — soal campuran semua materi.</span></div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <h3>Petunjuk Bermain Warung Juara</h3>
+          <ol class="game-steps">
+            <li><b>Buka game</b> dengan menekan tombol <em>Buka Game</em> di bawah, atau pindai kode QR.</li>
+            <li><b>Isi nama pemain</b>, lalu tekan tombol mulai untuk masuk ke peta petualangan.</li>
+            <li><b>Pilih level yang terbuka.</b> Level dikerjakan berurutan; selesaikan level sebelumnya untuk membuka level berikutnya.</li>
+            <li><b>Baca soal dan pilih jawaban</b> sebelum waktu habis. Perhatikan rumus singkat yang tampil di setiap level.</li>
+            <li><b>Jaga nyawa.</b> Jawaban salah atau waktu habis mengurangi nyawa. Jawaban benar menambah skor/bintang.</li>
+            <li><b>Selesaikan semua level</b> untuk melihat hasil akhir. Kamu bisa mengulang level untuk memperbaiki skor.</li>
+          </ol>
+          <div class="game-actions">
+            <a class="btn btn-primary" href="game-aritmetika-sosial.html" target="_blank" rel="noopener">Buka Game</a>
+            <button class="btn btn-soft" type="button" data-view="lkpd">Lanjut ke LKPD</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" id="view-lkpd">
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow small">Lembar Kerja Peserta Didik</span>
+      <h2>LKPD Aritmetika Sosial</h2>
+      <p>Kerjakan <strong>LKPD daring</strong> untuk berlatih memecahkan masalah aritmetika sosial secara terbimbing. Pindai kode QR, klik alamat situs, atau tekan tombol Buka LKPD untuk masuk.</p>
+    </div>
+
+    <div class="lkpd-wrap">
+      <div class="game-qr-card">
+        <h3 style="margin:0 0 4px;font-size:1rem;">Kode QR LKPD</h3>
+        <p style="margin:0;font-size:11px;color:#667085;line-height:1.6;">Pindai untuk membuka LKPD daring.</p>
+        <button type="button" class="qr-frame" data-qr-zoom aria-label="Perbesar Kode QR LKPD untuk layar penuh" title="Klik untuk memperbesar (layar penuh)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 25 25" aria-label="QR code LKPD">
+            <title>QR Code - https://lkpd-lkpd.vercel.app/</title>
+            <rect style="fill:#ffffff" x="0" y="0" width="25" height="25" />
+            <g style="fill:#0b3b38">
+              <path d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 12,0 l 1,0 0,1 -1,0 z M 13,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 21,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 24,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 8,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 13,1 l 1,0 0,1 -1,0 z M 14,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 24,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 11,2 l 1,0 0,1 -1,0 z M 15,2 l 1,0 0,1 -1,0 z M 16,2 l 1,0 0,1 -1,0 z M 18,2 l 1,0 0,1 -1,0 z M 20,2 l 1,0 0,1 -1,0 z M 21,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 9,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 11,3 l 1,0 0,1 -1,0 z M 12,3 l 1,0 0,1 -1,0 z M 13,3 l 1,0 0,1 -1,0 z M 14,3 l 1,0 0,1 -1,0 z M 15,3 l 1,0 0,1 -1,0 z M 18,3 l 1,0 0,1 -1,0 z M 20,3 l 1,0 0,1 -1,0 z M 21,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 24,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 9,4 l 1,0 0,1 -1,0 z M 11,4 l 1,0 0,1 -1,0 z M 12,4 l 1,0 0,1 -1,0 z M 14,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 21,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 12,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 14,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 18,5 l 1,0 0,1 -1,0 z M 24,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 19,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 21,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 23,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 9,7 l 1,0 0,1 -1,0 z M 10,7 l 1,0 0,1 -1,0 z M 12,7 l 1,0 0,1 -1,0 z M 15,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 1,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 7,8 l 1,0 0,1 -1,0 z M 8,8 l 1,0 0,1 -1,0 z M 9,8 l 1,0 0,1 -1,0 z M 13,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 15,8 l 1,0 0,1 -1,0 z M 16,8 l 1,0 0,1 -1,0 z M 17,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 21,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 3,9 l 1,0 0,1 -1,0 z M 4,9 l 1,0 0,1 -1,0 z M 8,9 l 1,0 0,1 -1,0 z M 10,9 l 1,0 0,1 -1,0 z M 11,9 l 1,0 0,1 -1,0 z M 16,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 23,9 l 1,0 0,1 -1,0 z M 0,10 l 1,0 0,1 -1,0 z M 1,10 l 1,0 0,1 -1,0 z M 4,10 l 1,0 0,1 -1,0 z M 5,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 7,10 l 1,0 0,1 -1,0 z M 8,10 l 1,0 0,1 -1,0 z M 10,10 l 1,0 0,1 -1,0 z M 12,10 l 1,0 0,1 -1,0 z M 14,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 16,10 l 1,0 0,1 -1,0 z M 21,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 24,10 l 1,0 0,1 -1,0 z M 1,11 l 1,0 0,1 -1,0 z M 2,11 l 1,0 0,1 -1,0 z M 8,11 l 1,0 0,1 -1,0 z M 12,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 17,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 20,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 0,12 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 3,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 9,12 l 1,0 0,1 -1,0 z M 10,12 l 1,0 0,1 -1,0 z M 13,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 18,12 l 1,0 0,1 -1,0 z M 20,12 l 1,0 0,1 -1,0 z M 22,12 l 1,0 0,1 -1,0 z M 23,12 l 1,0 0,1 -1,0 z M 24,12 l 1,0 0,1 -1,0 z M 0,13 l 1,0 0,1 -1,0 z M 1,13 l 1,0 0,1 -1,0 z M 3,13 l 1,0 0,1 -1,0 z M 5,13 l 1,0 0,1 -1,0 z M 8,13 l 1,0 0,1 -1,0 z M 11,13 l 1,0 0,1 -1,0 z M 14,13 l 1,0 0,1 -1,0 z M 16,13 l 1,0 0,1 -1,0 z M 17,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 21,13 l 1,0 0,1 -1,0 z M 23,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 3,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 13,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 18,14 l 1,0 0,1 -1,0 z M 19,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 21,14 l 1,0 0,1 -1,0 z M 23,14 l 1,0 0,1 -1,0 z M 24,14 l 1,0 0,1 -1,0 z M 0,15 l 1,0 0,1 -1,0 z M 3,15 l 1,0 0,1 -1,0 z M 5,15 l 1,0 0,1 -1,0 z M 7,15 l 1,0 0,1 -1,0 z M 8,15 l 1,0 0,1 -1,0 z M 10,15 l 1,0 0,1 -1,0 z M 12,15 l 1,0 0,1 -1,0 z M 15,15 l 1,0 0,1 -1,0 z M 16,15 l 1,0 0,1 -1,0 z M 18,15 l 1,0 0,1 -1,0 z M 19,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 24,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 3,16 l 1,0 0,1 -1,0 z M 4,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 12,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 14,16 l 1,0 0,1 -1,0 z M 16,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 18,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 20,16 l 1,0 0,1 -1,0 z M 22,16 l 1,0 0,1 -1,0 z M 8,17 l 1,0 0,1 -1,0 z M 11,17 l 1,0 0,1 -1,0 z M 15,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 21,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 1,18 l 1,0 0,1 -1,0 z M 2,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 4,18 l 1,0 0,1 -1,0 z M 5,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 8,18 l 1,0 0,1 -1,0 z M 10,18 l 1,0 0,1 -1,0 z M 12,18 l 1,0 0,1 -1,0 z M 13,18 l 1,0 0,1 -1,0 z M 16,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 22,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 24,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 6,19 l 1,0 0,1 -1,0 z M 11,19 l 1,0 0,1 -1,0 z M 14,19 l 1,0 0,1 -1,0 z M 16,19 l 1,0 0,1 -1,0 z M 20,19 l 1,0 0,1 -1,0 z M 21,19 l 1,0 0,1 -1,0 z M 23,19 l 1,0 0,1 -1,0 z M 24,19 l 1,0 0,1 -1,0 z M 0,20 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 4,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 8,20 l 1,0 0,1 -1,0 z M 9,20 l 1,0 0,1 -1,0 z M 10,20 l 1,0 0,1 -1,0 z M 11,20 l 1,0 0,1 -1,0 z M 12,20 l 1,0 0,1 -1,0 z M 13,20 l 1,0 0,1 -1,0 z M 14,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 16,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 18,20 l 1,0 0,1 -1,0 z M 19,20 l 1,0 0,1 -1,0 z M 20,20 l 1,0 0,1 -1,0 z M 22,20 l 1,0 0,1 -1,0 z M 23,20 l 1,0 0,1 -1,0 z M 0,21 l 1,0 0,1 -1,0 z M 2,21 l 1,0 0,1 -1,0 z M 3,21 l 1,0 0,1 -1,0 z M 4,21 l 1,0 0,1 -1,0 z M 6,21 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 9,21 l 1,0 0,1 -1,0 z M 10,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 12,21 l 1,0 0,1 -1,0 z M 17,21 l 1,0 0,1 -1,0 z M 18,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 21,21 l 1,0 0,1 -1,0 z M 22,21 l 1,0 0,1 -1,0 z M 23,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 12,22 l 1,0 0,1 -1,0 z M 14,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 21,22 l 1,0 0,1 -1,0 z M 22,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 6,23 l 1,0 0,1 -1,0 z M 8,23 l 1,0 0,1 -1,0 z M 9,23 l 1,0 0,1 -1,0 z M 14,23 l 1,0 0,1 -1,0 z M 15,23 l 1,0 0,1 -1,0 z M 16,23 l 1,0 0,1 -1,0 z M 17,23 l 1,0 0,1 -1,0 z M 18,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 20,23 l 1,0 0,1 -1,0 z M 21,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 1,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 5,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 11,24 l 1,0 0,1 -1,0 z M 12,24 l 1,0 0,1 -1,0 z M 13,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 15,24 l 1,0 0,1 -1,0 z M 18,24 l 1,0 0,1 -1,0 z M 19,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 21,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z" />
+            </g>
+          </svg>
+        </button>
+        <a class="qr-file" href="https://lkpd-lkpd.vercel.app/" target="_blank" rel="noopener" title="Buka LKPD">https://lkpd-lkpd.vercel.app/</a>
+        <button type="button" class="btn btn-soft qr-zoom-open" data-qr-zoom>⛶ Perbesar QR</button>
+        <p class="qr-note">Gunakan untuk membuka LKPD daring dari HP atau perangkat lain.</p>
+      </div>
+
+      <div class="game-info">
+        <div class="game-card">
+          <h3>Petunjuk Mengerjakan LKPD</h3>
+          <ol class="game-steps">
+            <li><b>Buka LKPD daring</b> dengan menekan tombol <em>Buka LKPD</em>, mengklik alamat situs, atau memindai kode QR memakai kamera HP. Untuk menayangkan ke layar/proyektor, tekan tombol <em>Perbesar QR</em> di kartu QR untuk menampilkan QR penuh satu layar.</li>
+            <li><b>Isi identitas diri</b> (nama, kelas, dan nomor absen) sesuai arahan guru sebelum mulai.</li>
+            <li><b>Baca setiap masalah dengan teliti.</b> Catat informasi yang diketahui, hal yang ditanyakan, dan konsep yang dipakai.</li>
+            <li><b>Tulis langkah penyelesaian</b> secara runtut. Gunakan materi dan simulator pada modul ini sebagai referensi.</li>
+            <li><b>Periksa kembali jawabanmu</b>, lalu simpan atau kumpulkan hasil kerja sesuai petunjuk guru.</li>
+          </ol>
+          <div class="game-actions">
+            <a class="btn btn-primary" href="https://lkpd-lkpd.vercel.app/" target="_blank" rel="noopener">Buka LKPD</a>
+            <button class="btn btn-soft" type="button" data-view="latihan">Lanjut ke Latihan</button>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <h3>Tentang LKPD Daring</h3>
+          <p>LKPD ini memuat aktivitas dan soal kontekstual seputar untung-rugi, diskon, pajak, bruto-neto-tara, dan bunga tabungan. Kamu dapat mengerjakannya secara individu atau berdiskusi dengan kelompok.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="view" id="view-latihan">
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow small">Asesmen Formatif</span>
+      <h2>Latihan soal bertahap</h2>
+      <p>Pilih nomor soal untuk membuka pertanyaan beserta petunjuk dan langkah penyelesaiannya. Tulis angka saja tanpa “Rp” atau satuan. Jawaban yang benar akan ditandai, dan progresmu tersimpan otomatis.</p>
+    </div>
+    <div class="practice-top">
+      <div>
+        <div class="lbl"><span id="latihan-solved">0</span> dari 8 soal benar</div>
+        <div class="sub">Pilih nomor soal untuk membuka pertanyaan dan langkah penyelesaiannya.</div>
+      </div>
+      <div class="practice-progress">
+        <div class="progress-track"><div class="progress-fill" id="latihan-progress"></div></div>
+      </div>
+      <button class="link-btn danger" id="reset-latihan">Reset latihan</button>
+    </div>
+    <div class="latihan-list" id="latihan-list"></div>
+  </section>
+</div>
+
+<div class="view" id="view-kuis">
+  <section class="section">
+    <div class="quiz-shell">
+      <div class="quiz-panel" id="quiz-start">
+        <span class="eyebrow small">Asesmen Sumatif</span>
+        <h2>Kuis Aritmetika Sosial</h2>
+        <p class="lead">Uji pemahamanmu setelah mempelajari materi dan berlatih. Kuis terdiri atas 10 soal pilihan ganda yang mencakup untung/rugi, diskon, bruto–netto–tara, bunga tunggal, dan pajak.</p>
+        <ul class="quiz-rules">
+          <li><span class="tick">✓</span><span>10 soal pilihan ganda, masing-masing bernilai 10 poin.</span></li>
+          <li><span class="tick">✓</span><span>Pilih satu jawaban, lalu tekan “Lanjut”. Jawaban tidak dapat diubah setelah lanjut.</span></li>
+          <li><span class="tick">✓</span><span>Tidak ada batas waktu. Utamakan ketelitian.</span></li>
+          <li><span class="tick">✓</span><span>Pembahasan lengkap muncul di akhir kuis.</span></li>
+        </ul>
+        <div class="quiz-best" id="quiz-best">Belum ada skor tersimpan.</div>
+        <div><button class="btn btn-primary" id="quiz-start-btn">Mulai Kuis →</button></div>
+      </div>
+
+      <div class="quiz-panel" id="quiz-play" hidden>
+        <div class="quiz-meta">
+          <span id="quiz-position">Soal 1 dari 10</span>
+          <span>Skor terbaik: <b id="quiz-best-live">—</b></span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="quiz-bar"></div></div>
+        <div class="quiz-q" id="quiz-question"></div>
+        <div class="options" id="quiz-options"></div>
+        <div class="quiz-actions">
+          <div class="quiz-dots" id="quiz-dots" aria-hidden="true"></div>
+          <button class="btn btn-primary" id="quiz-next" disabled>Lanjut →</button>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="quiz-result" hidden>
+        <div class="score-ring" id="score-ring" style="--score:0">
+          <div class="score-inner"><strong id="score-value">0</strong><span>dari 100</span></div>
+        </div>
+        <h3 class="result-title" id="result-title"></h3>
+        <p class="result-sub" id="result-sub"></p>
+        <div class="quiz-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="quiz-retry">Ulangi Kuis</button>
+          <button class="btn btn-ghost" data-view="materi">Kembali ke Materi</button>
+        </div>
+        <div class="review" id="quiz-review"></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">Aritmetika Sosial · Modul Ajar Interaktif</span>
+      <p>Modul ajar matematika berbasis Problem Based Learning dengan pendekatan kontekstual untuk jenjang SMP. Disusun untuk melatih kemampuan pemecahan masalah matematika melalui situasi jual-beli yang dekat dengan kehidupan siswa.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h3>Navigasi</h3>
+        <button data-view="beranda">Beranda</button>
+        <button data-view="masalah">Masalah Kontekstual</button>
+        <button data-view="materi">Materi &amp; Simulator</button>
+        <button data-view="permainan">Permainan</button>
+        <button data-view="lkpd">LKPD</button>
+        <button data-view="latihan">Latihan Soal</button>
+        <button data-view="kuis">Kuis Akhir</button>
+      </div>
+      <div class="footer-col">
+        <h3>Identitas Modul</h3>
+        <p style="font-size:11.5px;line-height:1.8;color:#94a3b8;margin:0">Matematika · Kelas VII SMP<br>Fase D · 4 × 40 menit<br>Model PBL · Pendekatan Kontekstual</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 · Modul Aritmetika Sosial</span>
+    <span>Luaran tugas mata kuliah Strategi Pembelajaran Matematika</span>
+  </div>
+</footer>
+<div class="qr-overlay" id="qr-overlay" role="dialog" aria-modal="true" aria-labelledby="qr-overlay-title" hidden>
+  <div class="qr-overlay-bar">
+    <h3 id="qr-overlay-title">Kode QR</h3>
+    <div class="qr-overlay-actions">
+      <a class="btn btn-primary" id="qr-overlay-open" href="#" target="_blank" rel="noopener">Buka Tautan</a>
+      <button class="btn qr-overlay-ghost" type="button" id="qr-overlay-close">✕ Tutup (Esc)</button>
+    </div>
+  </div>
+  <div class="qr-overlay-stage">
+    <div class="qr-overlay-box" id="qr-overlay-box"></div>
+    <a class="qr-overlay-link" id="qr-overlay-link" href="#" target="_blank" rel="noopener"></a>
+    <p class="qr-overlay-hint">Pindai kode QR dengan kamera HP • Tekan Esc atau klik latar gelap untuk kembali</p>
+  </div>
+</div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = n => 'Rp' + new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(Math.round(n));
+const fmtNum = (n,d=0) => new Intl.NumberFormat('id-ID',{maximumFractionDigits:d}).format(n);
+const pct = n => fmtNum(n,2) + '%';
+const val = id => { const el=$(id); const v=parseFloat(el ? el.value : ''); return Number.isFinite(v) ? v : 0; };
+
+const STORAGE_KEY = 'aritsos-modul-v1';
+let state = {topics:[], latihan:[], quizBest:0};
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (saved && typeof saved === 'object') {
+    state.topics = Array.isArray(saved.topics) ? saved.topics : [];
+    state.latihan = Array.isArray(saved.latihan) ? saved.latihan : [];
+    state.quizBest = Number(saved.quizBest) || 0;
+  }
+} catch (err) { /* penyimpanan tidak tersedia */ }
+function saveState(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+}
+let toastTimer = null;
+function showToast(message){
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+const latihan = [
+  {
+    id:'l1', context:'Kantin Sekolah', unit:'Rupiah', placeholder:'Contoh: 40000', answer:40000,
+    text:'Bu Rina membeli bahan untuk 20 porsi mie ayam seharga Rp80.000. Seluruh mie ayam terjual dengan harga Rp6.000 per porsi. Berapa keuntungan Bu Rina?',
+    hint:'Hitung pendapatan dari 20 porsi terlebih dahulu, lalu kurangi dengan modal.',
+    success:'Keuntungan = Rp120.000 − Rp80.000 = Rp40.000.',
+    steps:['Pendapatan = 20 × Rp6.000 = Rp120.000.','Keuntungan = Rp120.000 − Rp80.000 = Rp40.000.','Jadi, Bu Rina memperoleh keuntungan Rp40.000.']
+  },
+  {
+    id:'l2', context:'Toko Buku', unit:'Persen', placeholder:'Contoh: 15', answer:15,
+    text:'Sebuah buku dibeli dengan harga Rp80.000, lalu dijual Rp68.000. Berapa persen kerugian yang dialami penjual?',
+    hint:'Rugi = harga beli − harga jual. Persentase rugi dihitung dari harga beli.',
+    success:'Rugi Rp12.000, yaitu 15% dari harga beli.',
+    steps:['Rugi = 80.000 − 68.000 = 12.000.','Persentase rugi = 12.000/80.000 × 100% = 15%.','Jadi, kerugiannya 15%.']
+  },
+  {
+    id:'l3', context:'Promo Toko', unit:'Rupiah', placeholder:'Contoh: 200000', answer:200000,
+    text:'Harga sebuah tas Rp250.000 dan mendapat diskon 20%. Berapa harga yang harus dibayar?',
+    hint:'Diskon = 20% × 250.000. Harga bayar = harga awal − diskon.',
+    success:'Harga bayar Rp200.000.',
+    steps:['Diskon = 20/100 × 250.000 = 50.000.','Harga bayar = 250.000 − 50.000 = 200.000.','Cara lain: 80% × 250.000 = 200.000.']
+  },
+  {
+    id:'l4', context:'UMKM', unit:'Rupiah', placeholder:'Contoh: 230000', answer:230000,
+    text:'Modal pembuatan 50 gelas es teh adalah Rp200.000. Agar memperoleh untung 15%, berapa harga jual seluruh es teh?',
+    hint:'Untung 15% berarti harga jual = 115% dari modal.',
+    success:'Harga jual seluruhnya Rp230.000.',
+    steps:['Untung = 15% × 200.000 = 30.000.','Harga jual = 200.000 + 30.000 = 230.000.','Cara lain: 115% × 200.000 = 230.000.']
+  },
+  {
+    id:'l5', context:'Pasar', unit:'kg', placeholder:'Contoh: 49', answer:49,
+    text:'Sebuah karung beras memiliki bruto 50 kg dan tara 2%. Berapa netto beras dalam karung tersebut?',
+    hint:'Tara = 2% × bruto. Netto = bruto − tara.',
+    success:'Netto beras 49 kg.',
+    steps:['Tara = 2% × 50 = 1 kg.','Netto = 50 − 1 = 49 kg.']
+  },
+  {
+    id:'l6', context:'Koperasi Sekolah', unit:'Rupiah', placeholder:'Contoh: 48000', answer:48000,
+    text:'Sekar menabung Rp1.200.000 di koperasi dengan bunga tunggal 6% per tahun. Berapa bunga yang diperoleh setelah 8 bulan?',
+    hint:'Gunakan t = 8/12 tahun pada rumus bunga tunggal.',
+    success:'Bunga setelah 8 bulan Rp48.000.',
+    steps:['Bunga setahun = 6% × 1.200.000 = 72.000.','Bunga 8 bulan = 8/12 × 72.000 = 48.000.','Jadi, bunganya Rp48.000.']
+  },
+  {
+    id:'l7', context:'Toko Elektronik', unit:'Rupiah', placeholder:'Contoh: 150000', answer:150000,
+    text:'Sebuah kipas angin dijual Rp180.000 dengan keuntungan 20%. Berapa harga beli kipas tersebut?',
+    hint:'Harga jual = 120% dari harga beli. Maka harga beli = harga jual : 1,2.',
+    success:'Harga beli Rp150.000.',
+    steps:['HJ = 120% × HB = 1,2 × HB.','HB = 180.000 : 1,2 = 150.000.','Periksa: untung 30.000 = 20% × 150.000. Benar.']
+  },
+  {
+    id:'l8', context:'Diskon', unit:'Rupiah', placeholder:'Contoh: 200000', answer:200000,
+    text:'Setelah mendapat diskon 30%, sebuah celana dibayar Rp140.000. Berapa harga awal celana tersebut?',
+    hint:'Harga bayar = 70% dari harga awal.',
+    success:'Harga awal Rp200.000.',
+    steps:['Harga bayar = 70% × harga awal.','Harga awal = 140.000 : 0,7 = 200.000.','Periksa: diskon 60.000, bayar 140.000. Benar.']
+  }
+];
+
+const quiz = [
+  {
+    q:'Pak Budi membeli sepeda Rp1.500.000, lalu menjualnya Rp1.650.000. Persentase keuntungannya adalah ...',
+    opts:['8%','10%','12%','15%'], a:1,
+    ex:'Untung = 1.650.000 − 1.500.000 = 150.000. Persentase untung = 150.000/1.500.000 × 100% = 10%.'
+  },
+  {
+    q:'Sebuah tas dijual Rp240.000 dengan rugi 20%. Harga beli tas tersebut adalah ...',
+    opts:['Rp280.000','Rp288.000','Rp300.000','Rp320.000'], a:2,
+    ex:'HJ = 80% × HB = 0,8 HB. Maka HB = 240.000 : 0,8 = 300.000.'
+  },
+  {
+    q:'Harga sebuah buku Rp320.000 dan mendapat diskon 25%. Harga yang dibayar adalah ...',
+    opts:['Rp230.000','Rp240.000','Rp250.000','Rp260.000'], a:1,
+    ex:'Diskon = 25% × 320.000 = 80.000. Harga bayar = 320.000 − 80.000 = 240.000.'
+  },
+  {
+    q:'Bruto sekarung beras 80 kg dengan tara 2,5%. Netto beras tersebut adalah ...',
+    opts:['76 kg','77 kg','78 kg','79 kg'], a:2,
+    ex:'Tara = 2,5% × 80 = 2 kg. Netto = 80 − 2 = 78 kg.'
+  },
+  {
+    q:'Modal Rp2.000.000 ditabung dengan bunga tunggal 9% per tahun. Bunga setelah 4 bulan adalah ...',
+    opts:['Rp45.000','Rp60.000','Rp90.000','Rp180.000'], a:1,
+    ex:'B = 2.000.000 × 9% × 4/12 = 60.000.'
+  },
+  {
+    q:'Harga jual sebuah barang setelah untung 25% adalah Rp250.000. Harga beli barang tersebut adalah ...',
+    opts:['Rp187.500','Rp200.000','Rp212.500','Rp225.000'], a:1,
+    ex:'HJ = 125% × HB = 1,25 HB. Maka HB = 250.000 : 1,25 = 200.000.'
+  },
+  {
+    q:'Netto gula 45 kg dan tara 5 kg. Persentase tara terhadap bruto adalah ...',
+    opts:['5%','8%','10%','12,5%'], a:2,
+    ex:'Bruto = 45 + 5 = 50 kg. Persentase tara = 5/50 × 100% = 10%.'
+  },
+  {
+    q:'Harga awal Rp500.000 didiskon 20%, lalu mendapat diskon tambahan 10% dari harga setelah diskon. Harga akhirnya adalah ...',
+    opts:['Rp350.000','Rp360.000','Rp370.000','Rp400.000'], a:1,
+    ex:'500.000 × 0,8 = 400.000, lalu 400.000 × 0,9 = 360.000.'
+  },
+  {
+    q:'Pak Andi menabung Rp3.000.000 dengan bunga tunggal 6% per tahun. Total tabungan setelah 9 bulan adalah ...',
+    opts:['Rp3.090.000','Rp3.120.000','Rp3.135.000','Rp3.180.000'], a:2,
+    ex:'Bunga = 3.000.000 × 6% × 9/12 = 135.000. Total = 3.000.000 + 135.000 = 3.135.000.'
+  },
+  {
+    q:'Seorang pedagang membeli 50 kg jeruk Rp600.000. Sebanyak 5 kg busuk, sisanya dijual Rp16.000/kg. Pedagang tersebut ...',
+    opts:['rugi Rp100.000','untung Rp100.000','untung Rp120.000','untung Rp220.000'], a:2,
+    ex:'Jeruk yang dijual = 45 kg. Pendapatan = 45 × 16.000 = 720.000. Untung = 720.000 − 600.000 = 120.000.'
+  }
+];
+const views = ['beranda','masalah','materi','permainan','lkpd','latihan','kuis'];
+let currentView = 'beranda';
+
+function updateLatihanStats(){
+  const n = new Set(state.latihan).size;
+  const solvedEl = $('latihan-solved');
+  if (solvedEl) solvedEl.textContent = n;
+  const bar = $('latihan-progress');
+  if (bar) bar.style.width = (n / latihan.length * 100) + '%';
+}
+
+function updateProgressUI(){
+  const topics = new Set(state.topics).size;
+  const solved = new Set(state.latihan).size;
+  const best = Math.max(0, Math.min(100, Number(state.quizBest) || 0));
+  const value = Math.min(100, Math.round((topics / 6) * 45 + (solved / 8) * 30 + (best / 100) * 25));
+  const pill = document.querySelector('.progress-pill');
+  if (pill) {
+    const detail = 'Progres belajar: materi ' + topics + '/6, latihan ' + solved + '/8, kuis ' + best + '/100. Tersimpan di perangkat ini.';
+    pill.title = detail;
+    pill.setAttribute('aria-label', detail);
+  }
+  const ring = document.querySelector('.ring');
+  if (ring) {
+    ring.style.setProperty('--p', value);
+    const label = ring.querySelector('span');
+    if (label) label.textContent = value + '%';
+  }
+  updateLatihanStats();
+}
+
+function updateBestLabels(){
+  const best = Number(state.quizBest) || 0;
+  const startEl = $('quiz-best');
+  const liveEl = $('quiz-best-live');
+  if (startEl) startEl.textContent = best > 0 ? 'Skor terbaik: ' + best + '/100' : 'Belum ada skor tersimpan.';
+  if (liveEl) liveEl.textContent = best > 0 ? best + '/100' : '—';
+}
+
+const topicButtons = Array.from(document.querySelectorAll('.topic-btn'));
+let currentTopic = 0;
+let topicDirection = 'next';
+
+function updateVisitedStyles(){
+  topicButtons.forEach((btn, i) => btn.classList.toggle('visited', state.topics.includes(i)));
+  const dots = $('topic-dots');
+  if (dots) {
+    Array.from(dots.children).forEach((dot, i) => {
+      dot.classList.toggle('done', state.topics.includes(i) && i !== currentTopic);
+    });
+  }
+}
+
+function renderTopicDots(){
+  const dots = $('topic-dots');
+  if (!dots) return;
+  dots.innerHTML = topicButtons.map((btn, i) => {
+    const name = btn.textContent.trim().replace(/^\d+\s*/, '').replace(/\s+/g, ' ');
+    return '<button type="button" class="deck-dot" role="tab" data-topic-dot="' + i + '" aria-label="Materi ' + (i + 1) + ': ' + name + '" aria-controls="topic-' + i + '" aria-selected="false"></button>';
+  }).join('');
+}
+
+function markTopic(i){
+  if (!state.topics.includes(i)) {
+    state.topics.push(i);
+    saveState();
+    updateProgressUI();
+  }
+  updateVisitedStyles();
+}
+
+function showTopic(i){
+  if (!topicButtons.length) return;
+  const target = Math.max(0, Math.min(topicButtons.length - 1, i));
+  if (target !== currentTopic) topicDirection = target > currentTopic ? 'next' : 'prev';
+  currentTopic = target;
+  const viewport = $('topic-viewport');
+  if (viewport) viewport.setAttribute('data-dir', topicDirection);
+  topicButtons.forEach((btn, idx) => {
+    const on = idx === currentTopic;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.topic-pane').forEach((pane, idx) => pane.classList.toggle('active', idx === currentTopic));
+  const pos = $('topic-pos');
+  if (pos) pos.textContent = 'Materi ' + (currentTopic + 1) + ' dari ' + topicButtons.length;
+  const prev = $('topic-prev');
+  if (prev) prev.disabled = currentTopic === 0;
+  const next = $('topic-next');
+  if (next) {
+    const last = currentTopic === topicButtons.length - 1;
+    const label = next.querySelector('.deck-arrow-label');
+    if (label) label.textContent = last ? 'Permainan' : 'Lanjut';
+    next.setAttribute('aria-label', last ? 'Lanjut ke permainan' : 'Lanjut ke materi berikutnya');
+  }
+  const progress = $('topic-progress');
+  if (progress) progress.style.width = ((currentTopic + 1) / topicButtons.length * 100) + '%';
+  const dots = $('topic-dots');
+  if (dots) {
+    Array.from(dots.children).forEach((dot, idx) => {
+      dot.classList.toggle('on', idx === currentTopic);
+      dot.setAttribute('aria-selected', idx === currentTopic ? 'true' : 'false');
+    });
+  }
+  markTopic(currentTopic);
+}
+
+function scrollDeckToTop(){
+  const content = $('topic-content');
+  if (!content) return;
+  const topbar = document.querySelector('.topbar');
+  const offset = (topbar ? topbar.offsetHeight : 64) + 1;
+  const docTop = content.getBoundingClientRect().top + window.scrollY - offset;
+  if (docTop > 0 && window.scrollY > docTop) {
+    window.scrollTo({ top: docTop, behavior: 'smooth' });
+  }
+}
+
+function goTopic(i){
+  showTopic(i);
+  scrollDeckToTop();
+}
+
+function prevTopic(){
+  if (currentTopic > 0) goTopic(currentTopic - 1);
+}
+
+function nextTopic(){
+  if (currentTopic >= topicButtons.length - 1) navigate('permainan');
+  else goTopic(currentTopic + 1);
+}
+
+function navigate(view, options){
+  if (!views.includes(view)) view = 'beranda';
+  const fromIndex = views.indexOf(currentView);
+  const toIndex = views.indexOf(view);
+  let direction = 'next';
+  if (options && options.direction) direction = options.direction;
+  else if (fromIndex !== -1 && toIndex < fromIndex) direction = 'prev';
+  currentView = view;
+  const main = document.querySelector('main');
+  if (main) main.setAttribute('data-dir', direction);
+  document.querySelectorAll('.view').forEach(sec => sec.classList.toggle('active', sec.id === 'view-' + view));
+  document.querySelectorAll('.nav button').forEach(btn => {
+    const on = btn.dataset.view === view;
+    btn.classList.toggle('active', on);
+    if (on) btn.setAttribute('aria-current','page');
+    else btn.removeAttribute('aria-current');
+  });
+  try { history.replaceState(null, '', '#' + view); } catch (err) { /* abaikan */ }
+  window.scrollTo(0, 0);
+  if (view === 'materi') { markTopic(currentTopic); showTopic(currentTopic); }
+  if (view === 'kuis') updateBestLabels();
+  if (view === 'latihan') updateLatihanStats();
+  updatePageNav();
+}
+
+document.addEventListener('click', e => {
+  const navTarget = e.target.closest('[data-view]');
+  if (navTarget) { navigate(navTarget.dataset.view); return; }
+  const topicTarget = e.target.closest('[data-open-topic]');
+  if (topicTarget) {
+    navigate('materi');
+    showTopic(parseInt(topicTarget.dataset.openTopic, 10) || 0);
+    return;
+  }
+});
+
+renderTopicDots();
+topicButtons.forEach((btn, idx) => btn.addEventListener('click', () => goTopic(idx)));
+const topicDots = $('topic-dots');
+if (topicDots) topicDots.addEventListener('click', e => {
+  const dot = e.target.closest('[data-topic-dot]');
+  if (dot) goTopic(parseInt(dot.dataset.topicDot, 10) || 0);
+});
+const topicPrev = $('topic-prev');
+const topicNext = $('topic-next');
+if (topicPrev) topicPrev.addEventListener('click', prevTopic);
+if (topicNext) topicNext.addEventListener('click', nextTopic);
+
+document.addEventListener('keydown', e => {
+  if (currentView !== 'materi' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const tag = e.target && e.target.tagName;
+  if (tag && /^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
+  if (e.target && e.target.isContentEditable) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); nextTopic(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevTopic(); }
+});
+
+const topicViewport = $('topic-viewport');
+let swipeX = 0;
+let swipeY = 0;
+if (topicViewport) {
+  topicViewport.addEventListener('touchstart', e => {
+    const touch = e.changedTouches[0];
+    swipeX = touch.clientX;
+    swipeY = touch.clientY;
+  }, { passive: true });
+  topicViewport.addEventListener('touchend', e => {
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - swipeX;
+    const dy = touch.clientY - swipeY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) nextTopic();
+      else prevTopic();
+    }
+  }, { passive: true });
+}
+
+function syncTopbarHeight(){
+  const topbar = document.querySelector('.topbar');
+  if (topbar) document.documentElement.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
+}
+syncTopbarHeight();
+window.addEventListener('resize', syncTopbarHeight);
+window.addEventListener('load', syncTopbarHeight);
+
+const pageNames = { beranda:'Beranda', masalah:'Masalah', materi:'Materi', permainan:'Permainan', lkpd:'LKPD', latihan:'Latihan', kuis:'Kuis' };
+
+function updatePageNav(){
+  if (!views.includes(currentView)) return;
+  const index = views.indexOf(currentView);
+  const prev = $('page-prev');
+  const next = $('page-next');
+  if (prev) {
+    const label = index === 0 ? 'Sudah di halaman pertama' : 'Kembali ke ' + pageNames[views[index - 1]];
+    prev.disabled = index === 0;
+    prev.setAttribute('aria-label', label);
+    prev.title = label;
+  }
+  if (next) {
+    const last = index === views.length - 1;
+    const label = last ? 'Sudah di halaman terakhir' : 'Lanjut ke ' + pageNames[views[index + 1]];
+    next.disabled = last;
+    next.setAttribute('aria-label', label);
+    next.title = label;
+  }
+  const count = $('page-count');
+  if (count) {
+    count.textContent = (index + 1) + '/' + views.length;
+  }
+}
+
+function goPage(index){
+  const target = Math.max(0, Math.min(views.length - 1, index));
+  if (views[target] !== currentView) navigate(views[target]);
+}
+
+function nextPage(){
+  goPage(views.indexOf(currentView) + 1);
+}
+
+function prevPage(){
+  goPage(views.indexOf(currentView) - 1);
+}
+
+const pagePrev = $('page-prev');
+const pageNext = $('page-next');
+if (pagePrev) pagePrev.addEventListener('click', prevPage);
+if (pageNext) pageNext.addEventListener('click', nextPage);
+
+document.addEventListener('keydown', e => {
+  if (currentView === 'materi' || document.body.classList.contains('soal-open') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const tag = e.target && e.target.tagName;
+  if (tag && /^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
+  if (e.target && e.target.isContentEditable) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevPage(); }
+});
+
+let pageSwipeX = 0;
+let pageSwipeY = 0;
+let pageSwipeStart = null;
+document.addEventListener('touchstart', e => {
+  const touch = e.changedTouches[0];
+  pageSwipeX = touch.clientX;
+  pageSwipeY = touch.clientY;
+  pageSwipeStart = e.target;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if (currentView === 'materi' || document.body.classList.contains('soal-open')) return;
+  const start = pageSwipeStart;
+  if (start && start.closest && start.closest('.topbar, input, select, textarea, button, a')) return;
+  const touch = e.changedTouches[0];
+  const dx = touch.clientX - pageSwipeX;
+  const dy = touch.clientY - pageSwipeY;
+  if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) nextPage();
+    else prevPage();
+  }
+}, { passive: true });
+
+let activeLatihan = null;
+
+function syncSoalButtons(){
+  document.querySelectorAll('[data-open-soal]').forEach(btn => {
+    const on = btn.dataset.openSoal === activeLatihan;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+}
+
+function openSoal(id){
+  const idx = latihan.findIndex(q => q.id === id);
+  if (idx === -1) return;
+  const q = latihan[idx];
+  activeLatihan = id;
+  const detail = $('latihan-detail');
+  if (detail) { detail.hidden = false; detail.scrollTop = 0; }
+  document.body.classList.add('soal-open');
+  document.querySelectorAll('.latihan-detail .q-card').forEach(card => card.classList.toggle('open', card.id === 'q-' + id));
+  const label = $('detail-label');
+  if (label) label.innerHTML = 'Soal ' + (idx + 1) + ' dari ' + latihan.length + ' <span>· ' + q.context + '</span>';
+  const prev = $('detail-prev');
+  if (prev) prev.disabled = idx === 0;
+  const next = $('detail-next');
+  if (next) next.disabled = idx === latihan.length - 1;
+  const sol = $('sol-' + id);
+  if (sol) sol.classList.remove('show');
+  syncSoalButtons();
+  const closeBtn = $('detail-close');
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
+}
+
+function closeSoal(){
+  const id = activeLatihan;
+  activeLatihan = null;
+  const detail = $('latihan-detail');
+  if (detail) detail.hidden = true;
+  document.body.classList.remove('soal-open');
+  document.querySelectorAll('.latihan-detail .q-card').forEach(card => card.classList.remove('open'));
+  syncSoalButtons();
+  const trigger = id ? document.querySelector('[data-open-soal="' + id + '"]') : null;
+  if (trigger) trigger.focus({ preventScroll: true });
+}
+
+function stepSoal(delta){
+  if (!activeLatihan) return;
+  const idx = latihan.findIndex(q => q.id === activeLatihan);
+  const target = idx + delta;
+  if (target < 0 || target >= latihan.length) return;
+  openSoal(latihan[target].id);
+}
+
+document.addEventListener('keydown', e => {
+  if (!activeLatihan) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeSoal(); return; }
+  const tag = e.target && e.target.tagName;
+  if (tag && /^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); stepSoal(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); stepSoal(-1); }
+});
+
+function renderLatihan(){
+  const wrap = $('latihan-list');
+  if (!wrap) return;
+  const grid = latihan.map((q, idx) => {
+    const done = state.latihan.includes(q.id);
+    return `<button type="button" class="soal-num${done ? ' solved' : ''}" data-open-soal="${q.id}" aria-expanded="false" aria-controls="q-${q.id}" aria-label="Buka soal ${idx + 1}${done ? ', sudah benar' : ''}">${idx + 1}</button>`;
+  }).join('');
+  const cards = latihan.map((q, idx) => {
+    const done = state.latihan.includes(q.id);
+    return `<article class="q-card${done ? ' solved' : ''}" id="q-${q.id}">
+      <div class="q-head">
+        <div class="q-num">${idx + 1}</div>
+        <div>
+          <div class="q-context">${q.context}</div>
+          <div class="q-text">${q.text}</div>
+        </div>
+      </div>
+      <div class="answer-row">
+        <input type="text" inputmode="numeric" id="ans-${q.id}" placeholder="Tulis angka jawaban" aria-label="Jawaban soal ${idx + 1}"${done ? ' disabled value="' + q.answer + '"' : ''}>
+        <span class="unit-tag">${q.unit}</span>
+        <button class="btn btn-primary btn-sm" data-check="${q.id}"${done ? ' disabled' : ''}>${done ? 'Benar ✓' : 'Cek Jawaban'}</button>
+      </div>
+      <div class="feedback${done ? ' show ok' : ''}" id="fb-${q.id}">${done ? 'Tepat! ' + q.success : ''}</div>
+      <div class="q-actions">
+        <button class="link-btn" data-hint="${q.id}">Petunjuk</button>
+        <button class="link-btn" data-solution="${q.id}">Lihat langkah</button>
+      </div>
+      <div class="solution" id="hint-${q.id}">💡 ${q.hint}</div>
+      <div class="solution" id="sol-${q.id}"><strong>Langkah penyelesaian:</strong><ol>${q.steps.map(step => `<li>${step}</li>`).join('')}</ol></div>
+      <div class="q-actions"><button class="link-btn" data-close-soal>← Tutup dan pilih soal lain</button></div>
+    </article>`;
+  }).join('');
+  wrap.innerHTML = `<div class="latihan-grid" id="latihan-grid" role="group" aria-label="Nomor soal latihan">${grid}</div>
+    <div class="latihan-detail" id="latihan-detail" role="dialog" aria-modal="true" aria-label="Soal latihan" hidden>
+      <div class="detail-bar">
+        <div class="detail-bar-inner">
+          <span class="detail-label" id="detail-label">Soal</span>
+          <div class="detail-nav">
+            <button type="button" id="detail-prev" aria-label="Soal sebelumnya">← Sebelumnya</button>
+            <button type="button" id="detail-next" aria-label="Soal berikutnya">Berikutnya →</button>
+            <button type="button" id="detail-close" aria-label="Tutup soal">Tutup</button>
+          </div>
+        </div>
+      </div>
+      <div class="detail-body">${cards}</div>
+    </div>`;
+  updateLatihanStats();
+  if (activeLatihan && latihan.some(q => q.id === activeLatihan)) openSoal(activeLatihan);
+}
+
+function checkLatihan(id){
+  const q = latihan.find(item => item.id === id);
+  if (!q) return;
+  if (state.latihan.includes(id)) return;
+  const card = $('q-' + id);
+  const input = $('ans-' + id);
+  const fb = $('fb-' + id);
+  const btn = card.querySelector('[data-check]');
+  const cleaned = input.value.replace(/[^\d]/g, '');
+  const user = cleaned === '' ? NaN : parseFloat(cleaned);
+  if (!Number.isFinite(user)) {
+    fb.className = 'feedback show no';
+    fb.textContent = 'Tulis angka jawabanmu dulu, ya.';
+    input.focus();
+    return;
+  }
+  if (Math.abs(user - q.answer) < 1e-6) {
+    state.latihan.push(id);
+    saveState();
+    card.classList.add('solved');
+    input.value = q.answer;
+    input.disabled = true;
+    btn.disabled = true;
+    btn.textContent = 'Benar ✓';
+    fb.className = 'feedback show ok';
+    fb.textContent = 'Tepat! ' + q.success;
+    $('sol-' + id).classList.add('show');
+    const gridBtn = document.querySelector('[data-open-soal="' + id + '"]');
+    if (gridBtn) {
+      gridBtn.classList.add('solved');
+      const nomor = latihan.findIndex(item => item.id === id) + 1;
+      gridBtn.setAttribute('aria-label', 'Buka soal ' + nomor + ', sudah benar');
+    }
+    updateProgressUI();
+    showToast('Jawaban benar! Progresmu tersimpan.');
+  } else {
+    fb.className = 'feedback show no';
+    fb.textContent = 'Belum tepat. Petunjuk: ' + q.hint;
+  }
+}
+
+const latihanList = $('latihan-list');
+if (latihanList) {
+  latihanList.addEventListener('click', e => {
+    const open = e.target.closest('[data-open-soal]');
+    if (open) { openSoal(open.dataset.openSoal); return; }
+    if (e.target.closest('#detail-prev')) { stepSoal(-1); return; }
+    if (e.target.closest('#detail-next')) { stepSoal(1); return; }
+    if (e.target.closest('#detail-close') || e.target.closest('[data-close-soal]')) { closeSoal(); return; }
+    const check = e.target.closest('[data-check]');
+    if (check) { checkLatihan(check.dataset.check); return; }
+    const hint = e.target.closest('[data-hint]');
+    if (hint) { $('hint-' + hint.dataset.hint).classList.toggle('show'); return; }
+    const sol = e.target.closest('[data-solution]');
+    if (sol) { $('sol-' + sol.dataset.solution).classList.toggle('show'); }
+  });
+  latihanList.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('input[type="text"]')) {
+      e.preventDefault();
+      checkLatihan(e.target.id.replace('ans-', ''));
+    }
+  });
+}
+const resetBtn = $('reset-latihan');
+if (resetBtn) resetBtn.addEventListener('click', () => {
+  if (!state.latihan.length) { showToast('Belum ada jawaban yang perlu direset.'); return; }
+  state.latihan = [];
+  saveState();
+  activeLatihan = null;
+  renderLatihan();
+  updateProgressUI();
+  showToast('Latihan direset. Coba lagi, ya!');
+});
+renderLatihan();
+function updateUntung(){
+  const hb = val('u-hb');
+  const hj = val('u-hj');
+  const diff = hj - hb;
+  const max = Math.max(hb, hj, 1);
+  const buyBar = $('u-bar-buy');
+  const sellBar = $('u-bar-sell');
+  if (buyBar) buyBar.style.width = (hb > 0 ? Math.max(3, hb / max * 100) : 0) + '%';
+  if (sellBar) sellBar.style.width = (hj > 0 ? Math.max(3, hj / max * 100) : 0) + '%';
+  const buyVal = $('u-val-buy');
+  const sellVal = $('u-val-sell');
+  if (buyVal) buyVal.textContent = fmt(hb);
+  if (sellVal) sellVal.textContent = fmt(hj);
+  const result = $('u-result');
+  if (!result) return;
+  let label, value, note, cls = '';
+  if (diff > 0) {
+    label = 'Keuntungan'; value = fmt(diff); cls = ' good';
+    note = hb > 0 ? 'Setara ' + pct(diff / hb * 100) + ' dari harga beli.' : 'Isi harga beli untuk melihat persentase.';
+  } else if (diff < 0) {
+    label = 'Kerugian'; value = fmt(-diff); cls = ' bad';
+    note = hb > 0 ? 'Setara ' + pct(-diff / hb * 100) + ' dari harga beli.' : 'Isi harga beli untuk melihat persentase.';
+  } else {
+    label = 'Impas'; value = 'Rp0';
+    note = 'Harga jual sama dengan harga beli.';
+  }
+  result.className = 'sim-result' + cls;
+  result.innerHTML = '<div><div class="label">' + label + '</div><div class="value">' + value + '</div></div><div class="note">' + note + '</div>';
+}
+
+function updatePersen(){
+  const hb = val('p-hb');
+  const hj = val('p-hj');
+  const diff = hj - hb;
+  const result = $('p-result');
+  if (!result) return;
+  let label, value, note, cls = '';
+  if (hb <= 0) {
+    label = 'Persentase'; value = '—'; note = 'Isi harga beli lebih dari nol.';
+  } else if (diff > 0) {
+    label = 'Persentase untung'; value = pct(diff / hb * 100); cls = ' good';
+    note = 'Nominal untung ' + fmt(diff) + '.';
+  } else if (diff < 0) {
+    label = 'Persentase rugi'; value = pct(-diff / hb * 100); cls = ' bad';
+    note = 'Nominal rugi ' + fmt(-diff) + '.';
+  } else {
+    label = 'Persentase'; value = '0%'; note = 'Tidak untung dan tidak rugi.';
+  }
+  result.className = 'sim-result' + cls;
+  result.innerHTML = '<div><div class="label">' + label + '</div><div class="value">' + value + '</div></div><div class="note">' + note + '</div>';
+}
+
+function updateTarget(){
+  const hb = val('t-hb');
+  const percent = val('t-percent');
+  const profit = hb * percent / 100;
+  const hj = hb + profit;
+  const result = $('t-result');
+  if (!result) return;
+  result.innerHTML = '<div><div class="label">Harga jual yang disarankan</div><div class="value">' + fmt(hj) + '</div></div><div class="note">Untung ' + fmt(profit) + ' (' + fmtNum(percent, 2) + '%).</div>';
+}
+
+function updateDiskon(){
+  const price = val('d-price');
+  const discount = val('d-range');
+  const finalPrice = Math.max(0, price * (1 - discount / 100));
+  const saving = Math.max(0, price - finalPrice);
+  const output = $('d-output');
+  if (output) output.textContent = fmtNum(discount, 2) + '%';
+  const finalEl = $('d-final');
+  if (finalEl) finalEl.textContent = fmt(finalPrice);
+  const bar = $('d-bar');
+  if (bar) bar.style.width = (price > 0 ? Math.max(2, finalPrice / price * 100) : 0) + '%';
+  const result = $('d-result');
+  if (!result) return;
+  result.innerHTML = '<div><div class="label">Harga setelah diskon</div><div class="value">' + fmt(finalPrice) + '</div></div><div class="note">Kamu hemat ' + fmt(saving) + '.</div>';
+}
+
+function updateBruto(){
+  const bruto = val('b-bruto');
+  const taraPercent = val('b-range');
+  const tara = bruto * taraPercent / 100;
+  const netto = Math.max(0, bruto - tara);
+  const output = $('b-output');
+  if (output) output.textContent = fmtNum(taraPercent, 1) + '%';
+  const nettoEl = $('b-netto');
+  if (nettoEl) nettoEl.textContent = fmtNum(netto, 2) + ' kg';
+  const bar = $('b-bar');
+  if (bar) bar.style.width = (bruto > 0 ? Math.max(2, netto / bruto * 100) : 0) + '%';
+  const result = $('b-result');
+  if (!result) return;
+  result.innerHTML = '<div><div class="label">Netto</div><div class="value">' + fmtNum(netto, 2) + ' kg</div></div><div class="note">Tara ' + fmtNum(tara, 2) + ' kg dari bruto ' + fmtNum(bruto, 2) + ' kg.</div>';
+}
+
+function updateBunga(){
+  const modal = val('i-modal');
+  const rate = val('i-rate');
+  const duration = val('i-dur');
+  const unitEl = $('i-unit');
+  const unit = unitEl ? unitEl.value : 'bulan';
+  const years = unit === 'bulan' ? duration / 12 : duration;
+  const interest = modal * rate / 100 * years;
+  const total = modal + interest;
+  const result = $('i-result');
+  if (!result) return;
+  const durLabel = fmtNum(duration, 2) + ' ' + unit;
+  result.innerHTML = '<div><div class="label">Total tabungan</div><div class="value">' + fmt(total) + '</div></div><div class="note">Bunga ' + fmt(interest) + ' selama ' + durLabel + '.</div>';
+}
+
+function updatePajak(){
+  const price = val('x-price');
+  const rate = val('x-rate');
+  const tax = price * rate / 100;
+  const total = price + tax;
+  const result = $('x-result');
+  if (!result) return;
+  result.innerHTML = '<div><div class="label">Harga setelah pajak</div><div class="value">' + fmt(total) + '</div></div><div class="note">PPN ' + fmt(tax) + ' (' + fmtNum(rate, 2) + '%).</div>';
+}
+
+const bindInput = (id, fn, eventName) => {
+  const el = $(id);
+  if (el) el.addEventListener(eventName || 'input', fn);
+};
+[['u-hb',updateUntung],['u-hj',updateUntung],['p-hb',updatePersen],['p-hj',updatePersen],['t-hb',updateTarget],['t-percent',updateTarget],['d-price',updateDiskon],['d-range',updateDiskon],['b-bruto',updateBruto],['b-range',updateBruto],['i-modal',updateBunga],['i-rate',updateBunga],['i-dur',updateBunga],['x-price',updatePajak],['x-rate',updatePajak]].forEach(pair => bindInput(pair[0], pair[1]));
+bindInput('i-unit', updateBunga, 'change');
+updateUntung(); updatePersen(); updateTarget(); updateDiskon(); updateBruto(); updateBunga(); updatePajak();
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.mini-opt');
+  if (!btn) return;
+  const box = btn.closest('.mini-check');
+  if (!box || box.dataset.done === '1') return;
+  const fb = box.querySelector('.mini-feedback');
+  if (btn.dataset.opt === box.dataset.answer) {
+    box.dataset.done = '1';
+    btn.classList.add('correct');
+    box.querySelectorAll('.mini-opt').forEach(b => { b.classList.remove('wrong'); b.disabled = true; });
+    if (fb) { fb.className = 'mini-feedback ok'; fb.textContent = 'Tepat! ' + (box.dataset.explain || ''); }
+  } else {
+    btn.classList.add('wrong');
+    if (fb) { fb.className = 'mini-feedback no'; fb.textContent = 'Belum tepat, coba pilihan lain.'; }
+  }
+});
+
+let quizIndex = 0;
+let quizAnswers = Array(quiz.length).fill(null);
+let quizSelected = null;
+
+function renderQuestion(){
+  const q = quiz[quizIndex];
+  quizSelected = null;
+  const position = $('quiz-position');
+  if (position) position.textContent = 'Soal ' + (quizIndex + 1) + ' dari ' + quiz.length;
+  const bar = $('quiz-bar');
+  if (bar) bar.style.width = ((quizIndex + 1) / quiz.length * 100) + '%';
+  const question = $('quiz-question');
+  if (question) question.textContent = q.q;
+  const options = $('quiz-options');
+  if (options) {
+    options.innerHTML = q.opts.map((opt, i) => '<button type="button" class="option" data-opt="' + i + '"><span class="letter">' + 'ABCD'[i] + '</span><span>' + opt + '</span></button>').join('');
+    options.querySelectorAll('.option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        quizSelected = Number(btn.dataset.opt);
+        options.querySelectorAll('.option').forEach(b => b.classList.toggle('selected', b === btn));
+        const next = $('quiz-next');
+        if (next) next.disabled = false;
+      });
+    });
+  }
+  const next = $('quiz-next');
+  if (next) {
+    next.disabled = true;
+    next.textContent = quizIndex === quiz.length - 1 ? 'Selesai' : 'Lanjut →';
+  }
+  const dots = $('quiz-dots');
+  if (dots) {
+    dots.innerHTML = quiz.map((_, i) => '<span class="dot' + (i < quizIndex ? ' done' : '') + (i === quizIndex ? ' on' : '') + '"></span>').join('');
+  }
+}
+
+function celebrate(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#0f766e','#f59e0b','#2563eb','#22c55e','#ec4899'];
+  for (let i = 0; i < 70; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti';
+    piece.style.left = (Math.random() * 100) + 'vw';
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 5600);
+  }
+}
+
+function finishQuiz(){
+  const correct = quizAnswers.reduce((total, answer, i) => total + (answer === quiz[i].a ? 1 : 0), 0);
+  const score = Math.round(correct / quiz.length * 100);
+  if (score > (Number(state.quizBest) || 0)) {
+    state.quizBest = score;
+    saveState();
+  }
+  updateProgressUI();
+  updateBestLabels();
+  const play = $('quiz-play');
+  const result = $('quiz-result');
+  if (play) play.hidden = true;
+  if (result) result.hidden = false;
+  const ring = $('score-ring');
+  if (ring) ring.style.setProperty('--score', score);
+  const scoreValue = $('score-value');
+  if (scoreValue) scoreValue.textContent = score;
+
+  let title = '';
+  let message = '';
+  if (score >= 90) { title = 'Luar biasa! 🎉'; message = 'Kamu sudah menguasai aritmetika sosial dengan sangat baik. Pertahankan ketelitianmu.'; }
+  else if (score >= 75) { title = 'Kerja bagus! 👏'; message = 'Pemahamanmu sudah kuat. Tinjau kembali soal yang masih salah agar makin mantap.'; }
+  else if (score >= 60) { title = 'Cukup baik 💪'; message = 'Beberapa konsep masih perlu diulang. Buka pembahasan, lalu coba kuis sekali lagi.'; }
+  else { title = 'Jangan menyerah 🌱'; message = 'Pelajari kembali materi dan simulator, lalu ulangi kuis. Kesalahan adalah bagian dari belajar.'; }
+  const titleEl = $('result-title');
+  const subEl = $('result-sub');
+  if (titleEl) titleEl.textContent = title;
+  if (subEl) subEl.textContent = 'Kamu menjawab benar ' + correct + ' dari ' + quiz.length + ' soal. Skor terbaikmu ' + (Number(state.quizBest) || 0) + '/100. ' + message;
+
+  const review = $('quiz-review');
+  if (review) {
+    review.innerHTML = quiz.map((q, i) => {
+      const picked = quizAnswers[i];
+      const ok = picked === q.a;
+      return '<details class="review-item"><summary><span class="rv-badge ' + (ok ? 'rv-ok' : 'rv-no') + '">' + (ok ? '✓' : '×') + '</span>Soal ' + (i + 1) + '</summary><div class="review-body">' +
+        '<p><b>Pertanyaan:</b> ' + q.q + '</p>' +
+        '<p><b>Jawabanmu:</b> ' + (picked === null ? 'Tidak dijawab' : q.opts[picked]) + '</p>' +
+        '<p><b>Jawaban benar:</b> ' + q.opts[q.a] + '</p>' +
+        '<p><b>Pembahasan:</b> ' + q.ex + '</p></div></details>';
+    }).join('');
+  }
+  if (score >= 80) celebrate();
+  window.scrollTo(0, 0);
+}
+
+function startQuiz(){
+  quizIndex = 0;
+  quizAnswers = Array(quiz.length).fill(null);
+  quizSelected = null;
+  const start = $('quiz-start');
+  const play = $('quiz-play');
+  const result = $('quiz-result');
+  if (start) start.hidden = true;
+  if (result) result.hidden = true;
+  if (play) play.hidden = false;
+  updateBestLabels();
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+const startBtn = $('quiz-start-btn');
+if (startBtn) startBtn.addEventListener('click', startQuiz);
+const retryBtn = $('quiz-retry');
+if (retryBtn) retryBtn.addEventListener('click', startQuiz);
+const nextBtn = $('quiz-next');
+if (nextBtn) nextBtn.addEventListener('click', () => {
+  if (quizSelected === null) return;
+  quizAnswers[quizIndex] = quizSelected;
+  if (quizIndex < quiz.length - 1) {
+    quizIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  const target = (location.hash || '').replace('#', '');
+  if (views.includes(target) && target !== currentView) navigate(target);
+});
+
+const fsToggleBtn = $('fs-toggle');
+
+function isModuleFullscreen(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function syncFullscreenButton(){
+  if (!fsToggleBtn) return;
+  const active = isModuleFullscreen();
+  fsToggleBtn.classList.toggle('active', active);
+  fsToggleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  fsToggleBtn.setAttribute('aria-label', active ? 'Keluar dari mode layar penuh seluruh modul' : 'Mode layar penuh untuk seluruh tampilan modul');
+  fsToggleBtn.title = active ? 'Keluar layar penuh (Esc)' : 'Layar penuh seluruh modul (tombol F)';
+  const label = fsToggleBtn.querySelector('.fs-label');
+  if (label) label.textContent = active ? 'Keluar Layar Penuh' : 'Layar Penuh';
+}
+
+function toggleModuleFullscreen(){
+  const doc = document;
+  const root = doc.documentElement;
+  if (isModuleFullscreen()) {
+    const exitFn = doc.exitFullscreen || doc.webkitExitFullscreen;
+    try {
+      const p = exitFn && exitFn.call(doc);
+      if (p && p.catch) p.catch(() => showToast('Tidak dapat keluar dari layar penuh. Tekan Esc.'));
+    } catch (err) { showToast('Tekan Esc untuk keluar dari layar penuh.'); }
+    return;
+  }
+  const reqFn = root.requestFullscreen || root.webkitRequestFullscreen;
+  if (!reqFn) { showToast('Browser tidak mendukung layar penuh otomatis. Tekan F11 pada keyboard.'); return; }
+  try {
+    const p = reqFn.call(root);
+    if (p && p.catch) p.catch(() => showToast('Mode layar penuh tidak diizinkan di sini. Tekan F11 pada keyboard.'));
+  } catch (err) { showToast('Mode layar penuh tidak tersedia. Tekan F11 pada keyboard.'); }
+}
+
+if (fsToggleBtn) {
+  fsToggleBtn.addEventListener('click', toggleModuleFullscreen);
+  document.addEventListener('fullscreenchange', syncFullscreenButton);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenButton);
+  window.addEventListener('resize', syncFullscreenButton);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'f' && e.key !== 'F') return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (document.body.classList.contains('soal-open')) return;
+    const qrOv = $('qr-overlay');
+    if (qrOv && !qrOv.hidden) return;
+    const tag = e.target && e.target.tagName;
+    if (tag && /^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
+    if (e.target && e.target.isContentEditable) return;
+    e.preventDefault();
+    toggleModuleFullscreen();
+  });
+  syncFullscreenButton();
+}
+const qrOverlay = $('qr-overlay');
+const qrOverlayBox = $('qr-overlay-box');
+const qrOverlayTitle = $('qr-overlay-title');
+const qrOverlayLink = $('qr-overlay-link');
+const qrOverlayOpen = $('qr-overlay-open');
+const qrOverlayClose = $('qr-overlay-close');
+let qrOverlayTrigger = null;
+
+function openQrOverlay(sourceEl){
+  if (!qrOverlay || !sourceEl) return;
+  const card = sourceEl.closest('.game-qr-card');
+  if (!card) return;
+  const svg = card.querySelector('.qr-frame svg');
+  const fileLink = card.querySelector('a.qr-file');
+  const titleEl = card.querySelector('h3');
+  if (!svg) return;
+  qrOverlayTrigger = sourceEl;
+  qrOverlayTitle.textContent = titleEl ? titleEl.textContent.trim() : 'Kode QR';
+  const clone = svg.cloneNode(true);
+  clone.removeAttribute('width');
+  clone.removeAttribute('height');
+  clone.setAttribute('aria-label', qrOverlayTitle.textContent);
+  qrOverlayBox.innerHTML = '';
+  qrOverlayBox.appendChild(clone);
+  if (fileLink) {
+    const href = fileLink.getAttribute('href');
+    qrOverlayLink.setAttribute('href', href);
+    qrOverlayLink.textContent = fileLink.textContent.trim();
+    qrOverlayOpen.setAttribute('href', href);
+    qrOverlayOpen.style.display = '';
+  } else {
+    qrOverlayOpen.style.display = 'none';
+  }
+  qrOverlay.hidden = false;
+  document.body.classList.add('soal-open');
+  if (qrOverlayClose) qrOverlayClose.focus({ preventScroll: true });
+  if (qrOverlay.requestFullscreen && !document.fullscreenElement) {
+    try {
+      const p = qrOverlay.requestFullscreen();
+      if (p && p.catch) p.catch(() => {});
+    } catch (err) { /* overlay tetap tampil penuh walau fullscreen API tidak diizinkan */ }
+  }
+}
+
+function closeQrOverlay(fromFsEvent){
+  if (!qrOverlay || qrOverlay.hidden) return;
+  qrOverlay.hidden = true;
+  document.body.classList.remove('soal-open');
+  if (!fromFsEvent && document.fullscreenElement && document.exitFullscreen) {
+    try { const p = document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (err) { /* abaikan */ }
+  }
+  if (qrOverlayTrigger) { qrOverlayTrigger.focus({ preventScroll: true }); qrOverlayTrigger = null; }
+}
+
+if (qrOverlay) {
+  document.addEventListener('click', e => {
+    const zt = e.target.closest('[data-qr-zoom]');
+    if (zt) { e.preventDefault(); openQrOverlay(zt); return; }
+  });
+  if (qrOverlayClose) qrOverlayClose.addEventListener('click', () => closeQrOverlay(false));
+  qrOverlay.addEventListener('click', e => {
+    if (e.target === qrOverlay || e.target.classList.contains('qr-overlay-stage')) closeQrOverlay(false);
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && qrOverlay && !qrOverlay.hidden) closeQrOverlay(true);
+  });
+  document.addEventListener('keydown', e => {
+    if (!qrOverlay || qrOverlay.hidden) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeQrOverlay(false); return; }
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].indexOf(e.key) !== -1) {
+      e.preventDefault(); e.stopPropagation(); return;
+    }
+    if (e.key === 'Tab') {
+      const list = Array.prototype.slice.call(qrOverlay.querySelectorAll('a[href], button:not([disabled])')).filter(el => el.offsetParent !== null);
+      if (!list.length) return;
+      const first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+}
+updateProgressUI();
+updateBestLabels();
+updateVisitedStyles();
+const initialView = (location.hash || '').replace('#', '');
+navigate(views.includes(initialView) ? initialView : 'beranda');
+</script>
+</body>
+</html>
